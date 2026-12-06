@@ -88,6 +88,12 @@ target_compile_definitions(lcd-sim PRIVATE
   "PSRAM_ATTR="
   "SIM_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}\""
   "SIM_DATA_DIR=\"${REPO_DIR}/data\"")
+# include/TimeLib.h typedefs time_t unless libc defines __time_t_defined
+# (glibc and newlib do). The macOS SDK uses _TIME_T instead, so the typedef
+# collides with the system one. Tell TimeLib the system type already exists.
+if(APPLE)
+  target_compile_definitions(lcd-sim PRIVATE __time_t_defined=1)
+endif()
 # The firmware is written for GCC on Xtensa; keep host warnings from burying
 # real errors. Sim-owned files still get -Wall.
 include(CheckCXXCompilerFlag)
