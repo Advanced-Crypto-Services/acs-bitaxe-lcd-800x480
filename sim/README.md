@@ -43,6 +43,8 @@ Screens: `home`, `mining`, `activity`, `bitcoin`, `settings`.
 
 In the window, click to touch. Press **S** to save a screenshot and **Q** to quit.
 
+The window shows each LCD pixel as a sharp square block, also on Retina screens. Drag the window edge to resize it: the image scales by whole numbers only (1×, 2×, 3×) and gets black borders if needed. The panel has only 800×480 pixels, so a bigger window shows bigger pixels, not more detail.
+
 You can also call the binary directly. Run `./build/lcd-sim --help` for all options.
 
 ```bash

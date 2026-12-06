@@ -6,6 +6,7 @@
 #include <cstdio>
 #include <cstring>
 #include <vector>
+#include "esp_log.h"  // sim_log_verbose
 #ifdef SIM_HAVE_SDL
 #include <SDL.h>
 #endif
@@ -23,9 +24,10 @@ static SDL_Window* g_window = nullptr;
 static SDL_Renderer* g_renderer = nullptr;
 static SDL_Texture* g_texture = nullptr;
 static lv_indev_drv_t g_indevDrv;
+// Mouse position in LCD pixels. SDL converts event coordinates to the
+// renderer's logical size (800x480), whatever the window or Retina scale.
 static int g_mouseX = 0, g_mouseY = 0;
 static bool g_mouseDown = false;
-static int g_zoom = 1;
 
 static void present() {
     SDL_UpdateTexture(g_texture, nullptr, g_fb, W * (int)sizeof(lv_color_t));
@@ -35,8 +37,8 @@ static void present() {
 }
 
 static void mouse_read(lv_indev_drv_t*, lv_indev_data_t* data) {
-    data->point.x = (lv_coord_t)(g_mouseX / g_zoom);
-    data->point.y = (lv_coord_t)(g_mouseY / g_zoom);
+    data->point.x = (lv_coord_t)LV_CLAMP(0, g_mouseX, W - 1);
+    data->point.y = (lv_coord_t)LV_CLAMP(0, g_mouseY, H - 1);
     data->state = g_mouseDown ? LV_INDEV_STATE_PRESSED : LV_INDEV_STATE_RELEASED;
 }
 #endif
@@ -58,21 +60,34 @@ bool sim_display_init(bool headless, int zoom) {
     }
 #else
     if (!headless) {
-        g_zoom = zoom < 1 ? 1 : zoom;
+        if (zoom < 1) zoom = 1;
+        // Scale with nearest-neighbour so each LCD pixel becomes a sharp
+        // block. The default (linear) filter blurs the 2x Retina upscale.
+        SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "nearest");
         if (SDL_Init(SDL_INIT_VIDEO) != 0) {
             fprintf(stderr, "[sim] SDL_Init failed: %s\n", SDL_GetError());
             return false;
         }
         g_window = SDL_CreateWindow("ACS LCD Simulator (800x480)  [S] screenshot  [Q] quit",
                                     SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
-                                    W * g_zoom, H * g_zoom, 0);
-        g_renderer = SDL_CreateRenderer(g_window, -1, SDL_RENDERER_SOFTWARE);
+                                    W * zoom, H * zoom,
+                                    SDL_WINDOW_ALLOW_HIGHDPI | SDL_WINDOW_RESIZABLE);
+        g_renderer = SDL_CreateRenderer(g_window, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
+        if (!g_renderer) g_renderer = SDL_CreateRenderer(g_window, -1, SDL_RENDERER_SOFTWARE);
         g_texture = SDL_CreateTexture(g_renderer, SDL_PIXELFORMAT_RGB565,
                                       SDL_TEXTUREACCESS_STREAMING, W, H);
         if (!g_window || !g_renderer || !g_texture) {
             fprintf(stderr, "[sim] SDL window setup failed: %s\n", SDL_GetError());
             return false;
         }
+        // Draw at the panel's 800x480 and scale by whole numbers only
+        // (letterboxing when the window is resized), so pixels stay square.
+        SDL_RenderSetLogicalSize(g_renderer, W, H);
+        SDL_RenderSetIntegerScale(g_renderer, SDL_TRUE);
+        SDL_SetRenderDrawColor(g_renderer, 0, 0, 0, 255);
+        int dw = 0, dh = 0;
+        SDL_GetRendererOutputSize(g_renderer, &dw, &dh);
+        if (sim_log_verbose) fprintf(stderr, "[sim] window %dx%d pt, drawable %dx%d px\n", W * zoom, H * zoom, dw, dh);
     }
 #endif
     (void)zoom;
