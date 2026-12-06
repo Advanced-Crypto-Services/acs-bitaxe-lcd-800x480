@@ -2,6 +2,26 @@
 
 ESP32-S3 firmware for the Waveshare 4.3" touch LCD add-on. LVGL 8.4 + Arduino-as-component on ESP-IDF 5.1. The UI gets miner data from esp-miner over a UART register protocol (BAP, see `main/BAP.cpp` and `include/BAP.h`).
 
+## Commands
+
+ESP-IDF v5.1.4, target esp32s3 (`sdkconfig`). Keep the version in step across `dependencies.lock`, `.devcontainer/Dockerfile` and `.github/workflows/ci.yml`.
+
+Run these without the board:
+
+```bash
+idf.py build                  # firmware + SPIFFS image from data/; CI runs this too
+make -C sim shots             # every screen as a PNG in sim/out/ (see below)
+make -C sim design-system-check && make -C sim figma-check
+git clang-format              # format only the lines you changed (.clang-format)
+idf.py clang-check            # clang-tidy on the firmware sources (.clang-tidy)
+```
+
+These need the board on USB. Do not run them unless the user says the board is attached:
+
+```bash
+idf.py -p <PORT> flash monitor   # flash firmware + SPIFFS, then open the serial log
+```
+
 ## UI design rules
 
 Read `DESIGN.md` before any UI, wireframe or design work. It holds the layout grid, tokens, fonts and hardware limits. These rules are not negotiable without the owner's approval:

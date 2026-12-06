@@ -1,0 +1,17 @@
+# Matches the existing code: 4-space indent, function braces on their own
+# line, other braces on the same line. Format only the lines you change
+# (git clang-format); a whole-tree reformat belongs in its own commit.
+BasedOnStyle: Google
+IndentWidth: 4
+ColumnLimit: 120
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterFunction: true
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AccessModifierOffset: -4
+Cpp11BracedListStyle: false
+DerivePointerAlignment: false
+PointerAlignment: Left
+SortIncludes: false
