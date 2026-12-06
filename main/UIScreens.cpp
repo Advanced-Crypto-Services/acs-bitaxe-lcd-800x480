@@ -398,7 +398,7 @@ static void saveButtonEventHandler(lv_event_t* e) {
             const char* stratumUser = lv_textarea_get_text(settingsTextAreas.stratumUserTextArea);
             if (stratumUser && strlen(stratumUser) > 0) {
                 memset(BAPStratumUserMainBuffer, 0, BAP_STRATUM_USER_MAIN_BUFFER_SIZE);
-                size_t userLen = __min(strlen(stratumUser), BAP_STRATUM_USER_MAIN_BUFFER_SIZE - 1);
+                size_t userLen = __min(strlen(stratumUser), (size_t)BAP_STRATUM_USER_MAX_LEN);
                 memcpy(BAPStratumUserMainBuffer, stratumUser, userLen);
                 writeDataToBAP(BAPStratumUserMainBuffer, userLen, BAP_STRATUM_USER_MAIN_BUFFER_REG);
                 delay(10);
@@ -476,7 +476,7 @@ static void saveButtonEventHandler(lv_event_t* e) {
             const char* stratumUserFallback = lv_textarea_get_text(settingsTextAreas.stratumUserTextAreaFallback);
             if (stratumUserFallback && strlen(stratumUserFallback) > 0) {
                 memset(BAPStratumUserFallbackBuffer, 0, BAP_STRATUM_USER_FALLBACK_BUFFER_SIZE);
-                size_t userLen = __min(strlen(stratumUserFallback), BAP_STRATUM_USER_FALLBACK_BUFFER_SIZE - 1);
+                size_t userLen = __min(strlen(stratumUserFallback), (size_t)BAP_STRATUM_USER_MAX_LEN);
                 memcpy(BAPStratumUserFallbackBuffer, stratumUserFallback, userLen);
                 writeDataToBAP(BAPStratumUserFallbackBuffer, strlen((char*)BAPStratumUserFallbackBuffer), BAP_STRATUM_USER_FALLBACK_BUFFER_REG);
                 delay(10);
@@ -2122,6 +2122,7 @@ void setupSettingsScreen()
     lv_obj_align(stratumUserTextAreaMain, LV_ALIGN_TOP_RIGHT, 0, 224);
     lv_obj_set_width(stratumUserTextAreaMain, lv_pct(45));
     lv_obj_add_event_cb(stratumUserTextAreaMain, ta_event_cb, LV_EVENT_ALL, NULL);
+    lv_textarea_set_max_length(stratumUserTextAreaMain, BAP_STRATUM_USER_MAX_LEN);
     lv_obj_clear_flag(stratumUserTextAreaMain, LV_OBJ_FLAG_SCROLLABLE);
     setCursorStyles(stratumUserTextAreaMain);
 

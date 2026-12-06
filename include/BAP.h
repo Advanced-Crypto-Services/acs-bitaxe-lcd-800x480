@@ -147,6 +147,9 @@ extern uint8_t* BAPStratumPortMainBuffer;
 // Stratum User Main
 #define BAP_STRATUM_USER_MAIN_BUFFER_REG 0x95
 #define BAP_STRATUM_USER_MAIN_BUFFER_SIZE 128
+// Longest pool user the display sends. esp-miner up to v1.0.7 copies the user
+// into a 64-byte stack buffer without a bound, so 64 or more characters crash it.
+#define BAP_STRATUM_USER_MAX_LEN 63
 extern uint8_t* BAPStratumUserMainBuffer;  
 // Stratum Password Main
 #define BAP_STRATUM_PASS_MAIN_BUFFER_REG 0x96
