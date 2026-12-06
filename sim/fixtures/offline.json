@@ -1,0 +1,6 @@
+{
+  "extends": "default.json",
+  "wifi": { "connected": false },
+  "network": { "ipAddress": "", "wifiStatus": "Disconnected" },
+  "mining": { "hashrate": 0, "historicalHashrate": 0, "efficiency": 0 }
+}

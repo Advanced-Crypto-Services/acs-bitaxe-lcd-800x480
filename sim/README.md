@@ -1,0 +1,90 @@
+# LCD desktop simulator
+
+Run the real LCD screen code on your computer. Edit a screen, save, and see the change in about one second. You do not need to build or flash firmware.
+
+The simulator compiles the firmware's UI files from `../main` without changes. It uses the same LVGL version (8.4, from `../managed_components`), the same `lv_conf.h`, fonts and `data/` images. Small shims replace the Arduino, ESP-IDF and hardware calls.
+
+![Home screen](docs/home.png)
+
+## Setup
+
+macOS:
+
+```bash
+brew install cmake sdl2
+brew install watchexec   # optional: instant reload in watch mode
+```
+
+Ubuntu / Debian:
+
+```bash
+sudo apt install cmake build-essential libsdl2-dev zlib1g-dev
+```
+
+Without SDL2 the build still works, but only for headless screenshots.
+
+## Daily use
+
+Run all commands from this `sim/` folder.
+
+| Task | Command |
+|---|---|
+| Build | `make` |
+| Open the window | `make run` |
+| Open on another screen | `make run SCREEN=mining` |
+| Rebuild and relaunch on every save | `make watch` |
+| Save a PNG of one screen | `make shot SCREEN=home` → `out/home.png` |
+| Save PNGs of every screen | `make shots` |
+| Use another state | `make run FIXTURE=fixtures/overheat.json` |
+| Use another theme | `make run THEME=bitaxe-red` |
+| Bigger window | `make run ZOOM=2` |
+
+Screens: `home`, `mining`, `activity`, `bitcoin`, `settings`.
+
+In the window, click to touch. Press **S** to save a screenshot and **Q** to quit.
+
+You can also call the binary directly. Run `./build/lcd-sim --help` for all options.
+
+```bash
+./build/lcd-sim --screen activity --fixture fixtures/offline.json --screenshot out/offline.png
+```
+
+## Fixtures (mock data)
+
+A fixture is a JSON file that sets what the miner would send over BAP. It also sets mempool data, WiFi state, NVS values and the clock. See `fixtures/default.json` for every field.
+
+- `"extends": "default.json"` loads another fixture first. Then you only list the fields that change. See `fixtures/overheat.json`.
+- `"time": "2026-12-06T14:32:00"` freezes the clock, so screenshots repeat exactly. Use `"time": "host"` to follow your computer's clock.
+- `"nvs"` keys are `"namespace/key"`, for example `"uiThemes/themePreset": 0`.
+- Units follow BAP: input voltage and domain voltage in mV, current in mA, hashrate in GH/s.
+
+Included fixtures: `default`, `overheat`, `block-found`, `offline`.
+
+## How it works
+
+| Firmware file | In the simulator |
+|---|---|
+| `UIScreens.cpp`, `homescreen.cpp`, other screens, `UIThemes.cpp`, `BAP.cpp`, `NVS.cpp`, `Clock.cpp`, fonts | Compiled unchanged |
+| `main.cpp` | `src/sim_main.cpp` repeats its startup steps and the once-per-second work |
+| `lvgl_port_v8.cpp` | `src/sim_display.cpp`: an SDL window, or memory only for headless runs |
+| `mempoolAPI.c`, `wifiFeatures.cpp`, `httpServer.cpp`, `lcdSettings.cpp` | `src/stubs/`: data comes from the fixture |
+| Arduino, SPIFFS, NVS, WiFi, FreeRTOS | `shims/`: SPIFFS reads the repo `data/` folder; NVS is kept in memory (`--nvs file.json` keeps it between runs) |
+
+`Serial2` acts as the miner end of the BAP link. It ACKs every frame the UI sends, so settings writes do not time out. Run with `--verbose` to see each register the UI writes.
+
+Headless runs use a virtual clock: `delay()` advances time without sleeping. A screenshot takes about 0.1 s.
+
+## Limits
+
+The simulator shows layout, colors, fonts, images and text exactly as LVGL draws them. It does **not** show:
+
+- frame rate, RGB panel tearing, or PSRAM bandwidth
+- heap and PSRAM limits (the host has much more memory)
+- touch feel on the real panel
+- UART timing and real BAP traffic
+
+Check on a device before you merge UI changes. Use `idf.py app-flash` so you do not rewrite the 3 MB SPIFFS partition each time.
+
+## Adding a new firmware source file
+
+If you add a UI `.cpp` file to `main/CMakeLists.txt`, also add it to `FW_SOURCES` in `sim/CMakeLists.txt`. If the file calls new hardware APIs, add a shim in `shims/` or a stub in `src/stubs/`.

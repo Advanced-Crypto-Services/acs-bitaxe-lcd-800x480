@@ -1,0 +1,4 @@
+{
+  "extends": "default.json",
+  "flags": { "foundBlock": 1 }
+}
