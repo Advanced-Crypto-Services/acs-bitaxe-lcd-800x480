@@ -15,6 +15,22 @@ Read `DESIGN.md` before any UI, wireframe or design work. It holds the layout gr
 - If a request breaks a rule, say which rule and propose an option that fits. Do not build it silently.
 - Update `DESIGN.md` when you add a component, token or font, or change the layout grid.
 
+## Keep the design system and Figma in sync (required)
+
+The code is the source of truth. Two mirrors must always match it:
+- the **"ACS Bitaxe LCD" Design System artifact** (https://claude.ai/artifact/LjAE6gbRkhcLKVoQ9cfBNa)
+- the **Figma file "ACS Bitaxe V2"** (https://www.figma.com/design/CN1rOa29DX0lZefxL5KAo1)
+
+A change affects the design if it touches a UI file in `main/` (screens, `UIThemes.cpp`, `UISharedAssets.cpp`, `UIScreens.cpp`, fonts), `include/UIThemes.h`, an image in `data/`, `DESIGN.md`, the `CONFIG_LV_*` lines in `sdkconfig`, or the gallery and generator in `sim/`.
+
+After such a change, in the same task and before you report it done:
+
+1. Run `make -C sim design-system-check`. If it fails, re-sync the artifact as "Design System artifact" in `sim/README.md` says. Commit `sim/design-system.lock.json` with the change.
+2. Update the Figma file for the same change: variables for tokens, components for shared UI, and the affected screens.
+3. In your summary, give the check result and the Figma changes. If a sync could not run (no access, a tool failure), say so. Do not report the task done.
+
+Do not edit the artifact by hand. Its page is read-only (`"editing": "code"`): change the code, then re-sync.
+
 ## Check UI changes with the desktop simulator
 
 Build and flash take minutes. Use the simulator in `sim/` for every UI change:

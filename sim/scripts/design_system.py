@@ -1,17 +1,24 @@
 #!/usr/bin/env python3
 """Build the Design System artifact's files from the firmware and the simulator.
 
-Phase 1 (no arguments): render screenshots, then write
-  out/design-system/assets.json   every image to upload: {"<Group>/<name>": "<local path>"}
-Phase 2 (--blobs FILE): FILE maps the same keys to upload ids ({"Screens/acs/home.png": "<id>"}).
-  Writes out/design-system/project/: tokens.json, README.md, DESIGN.md, component cards,
-  the cover, asset group READMEs and design-system.json (the index).
+The artifact must stay in sync with the code. sim/design-system.lock.json (committed) records
+what was last published: each image's sha256 and upload id, and each generated file's sha256.
+
+  (no args)       Phase 1. Render every screen, compare images with the lock, and write
+                  out/design-system/assets.json; its "upload" map lists only changed images.
+  --blobs FILE    Phase 2. FILE maps the uploaded keys to their new ids (may be {}). Writes
+                  out/design-system/project/ and lock.next.json, and prints the files to publish.
+  --index FILE    With --blobs: the artifact's current project/design-system.json, read just
+                  before publishing, so its keys are kept and only lastChange and assets change.
+  --accept        After a successful publish: copy lock.next.json over the committed lock.
+  --check         Render and regenerate, then exit 1 if the artifact is out of date.
 
 Colour values come from main/UIThemes.cpp; every picture comes from the real LVGL build.
-Run from sim/:  make design-system   (phase 1)   then   make design-system BLOBS=blobs.json
+Run from sim/:  make design-system | make design-system BLOBS=f INDEX=f | make design-system-check
 """
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -25,6 +32,10 @@ OUT = os.path.join(SIM, "out", "design-system")
 PROJ = os.path.join(OUT, "project")
 BIN = os.path.join(SIM, "build", "lcd-sim")
 FIXTURES = os.path.join(SIM, "fixtures")
+LOCK = os.path.join(SIM, "design-system.lock.json")
+LOCK_NEXT = os.path.join(OUT, "lock.next.json")
+ARTIFACT = {"slug": "9fc08ef9-b648-441c-9fb8-32a3e495472b", "title": "ACS Bitaxe LCD",
+            "url": "https://claude.ai/artifact/LjAE6gbRkhcLKVoQ9cfBNa"}
 
 # themeName in UIThemes.cpp -> simulator theme id (same order as kThemes in sim_main.cpp)
 THEMES = [
@@ -116,6 +127,16 @@ def render():
     return available
 
 
+def sha_file(path):
+    return hashlib.sha256(open(path, "rb").read()).hexdigest()
+
+
+def load_lock():
+    if os.path.isfile(LOCK):
+        return json.load(open(LOCK))
+    return {"artifact": ARTIFACT, "assets": {}, "files": {}}
+
+
 def phase1():
     available = render()
     gallery = os.path.join(SIM, "out", "gallery")
@@ -130,9 +151,19 @@ def phase1():
     for k, path in assets.items():
         if not os.path.isfile(path):
             sys.exit("design_system.py: missing %s for %s" % (path, k))
+    locked = load_lock()["assets"]
+    upload = {k: p for k, p in assets.items() if locked.get(k, {}).get("sha256") != sha_file(p)}
+    removed = sorted(k for k in locked if k not in assets)
     os.makedirs(OUT, exist_ok=True)
-    json.dump({"available": available, "assets": assets}, open(os.path.join(OUT, "assets.json"), "w"), indent=1)
-    print("[design-system] %d images to upload, listed in %s" % (len(assets), os.path.join(OUT, "assets.json")))
+    json.dump({"available": available, "assets": assets, "upload": upload, "removed": removed},
+              open(os.path.join(OUT, "assets.json"), "w"), indent=1)
+    print("[design-system] %d of %d images changed and need upload (%s)" %
+          (len(upload), len(assets), os.path.join(OUT, "assets.json")))
+    for k in upload:
+        print("  upload  %s" % k)
+    for k in removed:
+        print("  gone    %s (no longer rendered; remove its record)" % k)
+    return upload, removed
 
 
 # ---------------------------------------------------------------- phase 2
@@ -423,10 +454,58 @@ GROUP_READMES = {
 }
 
 
-def phase2(blobs_path):
+def normalized(rel, path):
+    """File content for change detection, without fields that change on every run."""
+    text = open(path).read()
+    if rel == "tokens.json":
+        d = json.loads(text)
+        d.get("meta", {}).pop("ref", None)
+        d.get("meta", {}).pop("synced", None)
+        text = json.dumps(d, sort_keys=True)
+    elif rel == "README.md":
+        text = re.sub(r"^Built from .*$", "", text, flags=re.M)
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def build_index(assets, blobs, current, repo, sha, now):
+    """A new index, or the artifact's current one with only assets and lastChange changed."""
+    groups = ["Screens", "Icons", "Logos", "Backgrounds"]
+    tiles = {"Screens": "l", "Icons": "xs", "Logos": "m", "Backgrounds": "l"}
+    index = current or {
+        "v": 3, "layout": "files", "createdOnFiles": {"v": 1, "at": now},
+        "title": ARTIFACT["title"], "namespace": "AcsLcd", "libraries": [],
+        "sections": {}, "groups": groups, "assetGroups": {}, "blobs": {},
+        "docs": {"readme": "project/README.md", "sections": []},
+    }
+    for g in groups:
+        old = index.setdefault("assetGroups", {}).get(g, {})
+        entry = {"name": g, "tile": old.get("tile", tiles[g]), "order": [], "files": {}}
+        for key, path in assets.items():
+            kg, name = key.split("/", 1)
+            if kg != g:
+                continue
+            safe = re.sub(r"[^A-Za-z0-9_./-]", lambda m: "~%02x" % ord(m.group(0)), name)
+            entry["order"].append(name)
+            entry["files"][safe] = {"name": name, "blob": blobs[key],
+                                    "size": os.path.getsize(path), "type": "image/png"}
+        index["assetGroups"][g] = entry
+        if g not in index.setdefault("groups", []):
+            index["groups"].append(g)
+    # Generated from the repository: the page is read-only and says so.
+    index["editing"] = "code"
+    index["lastChange"] = {"by": git("config", "user.name") or "Claude", "at": now,
+                           "via": "Claude Code · %s@%s" % (repo, sha),
+                           "note": "Synced from the firmware and simulator renders"}
+    return index
+
+
+def phase2(blobs_path, index_path=None, check=False):
     plan = json.load(open(os.path.join(OUT, "assets.json")))
     available, assets = plan["available"], plan["assets"]
-    blobs = json.load(open(blobs_path))
+    lock = load_lock()
+    blobs = {k: v["blob"] for k, v in lock["assets"].items() if k not in plan.get("upload", {})}
+    if blobs_path:
+        blobs.update(json.load(open(blobs_path)))
     missing = [k for k in assets if k not in blobs]
     if missing:
         sys.exit("design_system.py: no upload id for %d assets, e.g. %s" % (len(missing), missing[0]))
@@ -453,30 +532,69 @@ def phase2(blobs_path):
     for g, text in GROUP_READMES.items():
         write("assets/%s/README.md" % g, text)
 
-    groups = ["Screens", "Icons", "Logos", "Backgrounds"]
-    tiles = {"Screens": "l", "Icons": "xs", "Logos": "m", "Backgrounds": "l"}
-    asset_groups = {g: {"name": g, "tile": tiles[g], "order": [], "files": {}} for g in groups}
-    for key, path in assets.items():
-        g, name = key.split("/", 1)
-        safe = re.sub(r"[^A-Za-z0-9_./-]", lambda m: "~%02x" % ord(m.group(0)), name)
-        asset_groups[g]["order"].append(name)
-        asset_groups[g]["files"][safe] = {"name": name, "blob": blobs[key],
-                                          "size": os.path.getsize(path), "type": "image/png"}
-    index = {
-        "v": 3, "layout": "files", "createdOnFiles": {"v": 1, "at": now},
-        "title": "ACS Bitaxe LCD", "namespace": "AcsLcd", "libraries": [],
-        "sections": {}, "groups": groups, "assetGroups": asset_groups, "blobs": {},
-        "docs": {"readme": "project/README.md", "sections": []},
-        "lastChange": {"by": git("config", "user.name") or "Claude", "at": now,
-                       "via": "Claude Code · %s@%s" % (repo, sha),
-                       "note": "Built from the firmware and simulator renders"},
-    }
+    current = json.load(open(index_path)) if index_path else None
+    index = build_index(assets, blobs, current, repo, sha, now)
     write("design-system.json", json.dumps(index, indent=1, ensure_ascii=False) + "\n")
-    print("[design-system] wrote %s" % PROJ)
+
+    files = {}
+    for root, _, names in os.walk(PROJ):
+        for n in names:
+            path = os.path.join(root, n)
+            rel = os.path.relpath(path, PROJ)
+            if rel != "design-system.json":
+                files[rel] = normalized(rel, path)
+    changed = sorted(r for r in files if lock["files"].get(r) != files[r])
+    gone = sorted(r for r in lock["files"] if r not in files)
+    nxt = {"artifact": ARTIFACT,
+           "assets": {k: {"sha256": sha_file(p), "blob": blobs[k]} for k, p in assets.items()},
+           "files": files}
+    json.dump(nxt, open(LOCK_NEXT, "w"), indent=1, sort_keys=True)
+    if not check:
+        print("[design-system] wrote %s" % PROJ)
+        print("[design-system] publish %d changed files, then project/design-system.json last:" % len(changed))
+        for r in changed:
+            print("  publish project/%s" % r)
+        for r in gone:
+            print("  remove  project/%s" % r)
+        print("[design-system] after publishing: make design-system-accept")
+    return changed, gone
+
+
+def accept():
+    if not os.path.isfile(LOCK_NEXT):
+        sys.exit("design_system.py: no %s; run phase 2 first" % LOCK_NEXT)
+    shutil.copyfile(LOCK_NEXT, LOCK)
+    print("[design-system] lock updated: %s (commit it)" % LOCK)
+
+
+def check():
+    upload, removed = phase1()
+    if upload or removed:
+        print("[design-system] OUT OF DATE: images changed. Re-sync the design system.")
+        return 1
+    changed, gone = phase2(None, check=True)
+    if changed or gone:
+        print("[design-system] OUT OF DATE: %d generated files differ:" % (len(changed) + len(gone)))
+        for r in changed + gone:
+            print("  %s" % r)
+        print("Re-sync the design system.")
+        return 1
+    print("[design-system] in sync with %s" % ARTIFACT["url"])
+    return 0
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--blobs", help="JSON map of asset key to upload id (phase 2)")
+    ap.add_argument("--blobs", help="JSON map of uploaded asset keys to upload ids (phase 2); {} if none")
+    ap.add_argument("--index", help="the artifact's current project/design-system.json (phase 2)")
+    ap.add_argument("--accept", action="store_true", help="promote lock.next.json after publishing")
+    ap.add_argument("--check", action="store_true", help="exit 1 if the artifact is out of date")
     a = ap.parse_args()
-    phase2(a.blobs) if a.blobs else phase1()
+    if a.check:
+        sys.exit(check())
+    elif a.accept:
+        accept()
+    elif a.blobs:
+        phase2(a.blobs, a.index)
+    else:
+        phase1()

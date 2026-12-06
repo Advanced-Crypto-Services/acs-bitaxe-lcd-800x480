@@ -4,7 +4,7 @@
 #   make shot       headless PNG of one screen into out/
 #   make shots      PNGs of every screen into out/
 #   make gallery    design-system PNGs (tokens, type, screens) for every theme
-#   make design-system [BLOBS=file]  files for the Design System artifact
+#   make design-system[-check]  keep the Design System artifact in sync
 #   make watch      rebuild and relaunch on every save
 BUILD   ?= build
 SCREEN  ?= home
@@ -15,7 +15,7 @@ SIM      = $(BUILD)/lcd-sim
 ARGS     = --screen $(SCREEN) --fixture $(FIXTURE) $(if $(THEME),--theme $(THEME))
 JOBS    ?= $(shell getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)
 
-.PHONY: all build run shot shots gallery design-system watch clean
+.PHONY: all build run shot shots gallery design-system design-system-accept design-system-check watch clean
 all: build
 
 $(BUILD)/Makefile:
@@ -55,9 +55,19 @@ gallery: build
 		[ -d out/gallery/$$t ] && echo "[gallery] $$t"; \
 	done; true
 
-# Phase 1 renders and lists the images to upload; phase 2 (BLOBS=) writes the files.
+# Keep the Design System artifact in sync with the code (see sim/README.md):
+#   make design-system                    phase 1: render, list changed images
+#   make design-system BLOBS=f [INDEX=f]  phase 2: write files, list what to publish
+#   make design-system-accept             after publishing: update the committed lock
+#   make design-system-check              exit 1 if the artifact is out of date
 design-system: build
-	@python3 -I scripts/design_system.py $(if $(BLOBS),--blobs $(BLOBS))
+	@python3 -I scripts/design_system.py $(if $(BLOBS),--blobs $(BLOBS)) $(if $(INDEX),--index $(INDEX))
+
+design-system-accept:
+	@python3 -I scripts/design_system.py --accept
+
+design-system-check: build
+	@python3 -I scripts/design_system.py --check
 
 watch:
 	@scripts/watch.sh $(ARGS) --zoom $(ZOOM)

@@ -97,10 +97,23 @@ If you add a UI `.cpp` file to `main/CMakeLists.txt`, also add it to `FW_SOURCES
 
 ## Design System artifact
 
-`scripts/design_system.py` builds the files of the "ACS Bitaxe LCD" Design System artifact from the firmware: colour tokens parsed from `main/UIThemes.cpp`, layout and type tokens, `DESIGN.md`, component cards and every screen rendered per theme. It runs in two phases, because the artifact's pages refer to images by their upload ids:
+`scripts/design_system.py` builds the files of the "ACS Bitaxe LCD" Design System artifact from the firmware: colour tokens parsed from `main/UIThemes.cpp`, layout and type tokens, `DESIGN.md`, component cards and every screen rendered per theme. `design-system.lock.json` (committed) records what was last published: each image's hash and upload id, and each generated file's hash.
 
-1. `make design-system` renders the screens and writes `out/design-system/assets.json`, the list of images to upload.
-2. Upload the images, save a map of each key to its upload id as JSON, then run `make design-system BLOBS=<that file>`. This writes `out/design-system/project/`, ready to publish.
+| Task | Command |
+|---|---|
+| Is the artifact in sync with the code? | `make design-system-check` (exit 1 if not) |
+| Phase 1: render, list changed images | `make design-system` |
+| Phase 2: write files, list what to publish | `make design-system BLOBS=<ids.json> INDEX=<live index>` |
+| After publishing: record it | `make design-system-accept`, then commit the lock |
 
-To re-sync, ask Claude Code to "re-sync the ACS Bitaxe LCD design system". It runs both phases and publishes only the changed files.
+To re-sync (Claude Code does this when asked to "re-sync the ACS Bitaxe LCD design system"):
 
+1. Run `make design-system`. It lists the images that changed.
+2. Upload only those images to the artifact. Save a JSON map of each key to its new upload id (`{}` if none).
+3. Read the artifact's live `project/design-system.json` and save it.
+4. Run `make design-system BLOBS=<map> INDEX=<saved index>`. It lists the files to publish.
+5. Publish those files, then `project/design-system.json` alone, last.
+6. Run `make design-system-accept` and commit `sim/design-system.lock.json`.
+7. Run `make design-system-check`. It must report "in sync".
+
+Renders are deterministic (fixed fixture clock, virtual time), so an unchanged screen never shows as changed.
