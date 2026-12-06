@@ -4,7 +4,7 @@ These rules keep every design inside what this hardware draws well. They apply t
 
 **Hardware:** ESP32-S3 at 240 MHz, Waveshare 4.3" ST7262 RGB panel (800x480, about 217 PPI), GT911 capacitive touch, 8 MB flash, octal PSRAM. **Software:** LVGL 8.4, software rendering only (no GPU), RGB565 colour.
 
-> **The device builds LVGL from `sdkconfig`, not from `include/lv_conf.h`** (`CONFIG_LV_CONF_SKIP=y`, `sdkconfig:2455`). When you need an LVGL setting, read `sdkconfig`. See [Simulator vs device](#simulator-vs-device).
+> **The device builds LVGL from `sdkconfig`, not from `include/lv_conf.h`** (`CONFIG_LV_CONF_SKIP=y`, `sdkconfig:2455`). When you need an LVGL setting, read `sdkconfig`. See [Simulator vs device config](#simulator-vs-device-config).
 
 ## 1. Hard rules
 
@@ -159,18 +159,9 @@ The simulator draws the same pixels as LVGL. It cannot show:
 
 Test on a device before you merge a change that adds motion, a large image, a new font, a larger changed area or a faster update.
 
-### Simulator vs device
+### Simulator vs device config
 
-The simulator builds LVGL from `include/lv_conf.h` (through `sim/config/lv_conf.h`). The device builds it from `sdkconfig`. These settings differ, so the simulator can show a different result:
-
-| Setting | Device (`sdkconfig`) | Simulator (`lv_conf.h`) |
-|---|---|---|
-| Default font | Montserrat 16 | Montserrat 14 |
-| Montserrat sizes | 14, 16, 24, 32, 48 | adds 12, 34, 40 |
-| Theme press grow | on, 80 ms | off, 0 ms |
-| `LV_FONT_FMT_TXT_LARGE` | on | off |
-
-A widget without an explicit font uses the default font, so it looks different in the simulator. Always set a font token on new text.
+The simulator builds LVGL from the same `sdkconfig` as the device. `sim/CMakeLists.txt` turns the `CONFIG_LV_*` lines into a header at configure time, so a change to `sdkconfig` reaches the simulator on the next build. The only simulator overrides: an LVGL assert aborts instead of halting, and `-DSIM_PERF_MONITOR=ON` turns on the FPS overlay.
 
 ## 11. Known issues that affect design
 
@@ -181,4 +172,6 @@ A widget without an explicit font uses the default font, so it looks different i
 - The fifth nav icon (bitcoin) sits on top of Home. The Settings icon ends at y 362, past the 360 px column.
 - The home clock box is 672 px wide, wider than the 644 px main area.
 - `fontMedium16` is compiled from a file named `interMedium16_19px (1).c`. The real 16 px file is unused.
+- `include/lvgl_port_v8.h:7` and `include/fonts.h:4` include `include/lv_conf.h`. In a file that has already loaded LVGL, this redefines `LV_*` macros with `lv_conf.h` values, which differ from `sdkconfig` (default font, press effect, Montserrat sizes). The simulator copies this behaviour.
+- Chart axis labels on the Mining screen use the default font (Montserrat 16), not an Inter token.
 - `LV_USE_DEMO_BENCHMARK 01` (octal 1) is on, and `main.cpp` includes the demos. That costs flash.

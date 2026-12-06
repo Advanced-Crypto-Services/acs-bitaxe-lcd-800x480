@@ -2,7 +2,7 @@
 
 Run the real LCD screen code on your computer. Edit a screen, save, and see the change in about one second. You do not need to build or flash firmware.
 
-The simulator compiles the firmware's UI files from `../main` without changes. It uses the same LVGL version (8.4, from `../managed_components`), the same `lv_conf.h`, fonts and `data/` images. Small shims replace the Arduino, ESP-IDF and hardware calls.
+The simulator compiles the firmware's UI files from `../main` without changes. It uses the same LVGL version (8.4, from `../managed_components`), the same LVGL settings (read from `../sdkconfig`, as on the device), fonts and `data/` images. Small shims replace the Arduino, ESP-IDF and hardware calls.
 
 ![Home screen](docs/home.png)
 
