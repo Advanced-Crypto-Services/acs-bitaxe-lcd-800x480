@@ -26,8 +26,8 @@ A change affects the design if it touches a UI file in `main/` (screens, `UIThem
 After such a change, in the same task and before you report it done:
 
 1. Run `make -C sim design-system-check`. If it fails, re-sync the artifact as "Design System artifact" in `sim/README.md` says. Commit `sim/design-system.lock.json` with the change.
-2. Update the Figma file for the same change: variables for tokens, components for shared UI, and the affected screens.
-3. In your summary, give the check result and the Figma changes. If a sync could not run (no access, a tool failure), say so. Do not report the task done.
+2. Run `make -C sim figma-check`. If it fails, update the Figma file for the same change: variables for tokens, components for shared UI, and the affected screens ("Figma file" in `sim/README.md`). Then run `make -C sim figma-accept` and commit `sim/figma.lock.json`.
+3. In your summary, give both check results and the Figma changes. If a sync could not run (no access, a tool failure), say so. Do not report the task done.
 
 Do not edit the artifact by hand. Its page is read-only (`"editing": "code"`): change the code, then re-sync.
 

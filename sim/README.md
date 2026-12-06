@@ -117,3 +117,37 @@ To re-sync (Claude Code does this when asked to "re-sync the ACS Bitaxe LCD desi
 7. Run `make design-system-check`. It must report "in sync".
 
 Renders are deterministic (fixed fixture clock, virtual time), so an unchanged screen never shows as changed.
+
+## Figma file
+
+The Figma file "ACS Bitaxe V2" (https://www.figma.com/design/CN1rOa29DX0lZefxL5KAo1) mirrors the code on three pages. Its other pages are older hand-made work and are not synced.
+
+| Page | Contents |
+|---|---|
+| DS / Foundations | `Theme` variables (5 colours, 2 opacities; one mode per `uiTheme_t` preset), `Layout` variables (grid, radius, border), the six font text styles, a specimen |
+| DS / Components | Icons (PNG mask tinted by `primaryColor`), backgrounds, StatusBar, LeftNav, QuadBox, GraphCard, Button, TextField, SettingsTabBar, the two overlays |
+| DS / Screens | Home, Mining, Activity, Bitcoin, the overheat and block-found states, the six Settings tabs, and Activity in every theme |
+
+The build reads the device's own layout. `lcd-sim --dump FILE` writes the LVGL object tree of a screen as JSON: geometry, styles, text, images and charts, with colours and fonts named by their tokens. Colours that are not tokens stay raw, and the builder reports them.
+
+| Task | Command |
+|---|---|
+| Does Figma still match the code? | `make figma-check` (exit 1 if not) |
+| Dump every screen state to `out/tree/` | `make figma-tree` |
+| Write the use_figma script for one build task | `make figma-payload TASK=components` (or `screens`, `settings`) |
+| After updating Figma: record it | `make figma-accept`, then commit `figma.lock.json` |
+
+`figma.lock.json` holds the Figma ids (pages, variables, styles, components) and a hash of each build input: the theme tokens, the tree dumps and `scripts/figma/*.js`.
+
+To re-sync after a design change:
+
+1. Run `make figma-check`. It names the inputs that changed.
+2. Update only the affected Figma assets with the Figma MCP `use_figma` tool. Change variables in place, and edit components in place so their instances update. Rebuild a screen only if its layout changed.
+3. For a new component or screen, add it to `scripts/figma/*.js` and run its task. A task skips assets that exist.
+4. Record new ids in `figma.lock.json`, run `make figma-accept`, and commit the lock.
+
+Builder notes:
+- `setBoundVariableForPaint` drops the paint opacity, so `paint()` in `lib.js` sets the opacity after it binds the variable.
+- Status colours (#FF0000), the list separator (#E6E2E6), the chart axis grey and the placeholder grey are not tokens yet. They stay raw in Figma until `uiTheme_t` gets them.
+- Figma's Inter differs slightly from the `lv_font_conv` bitmaps. About 3 to 6% of pixels differ from the simulator render, almost all of them at glyph edges.
+

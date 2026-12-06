@@ -5,6 +5,8 @@
 #   make shots      PNGs of every screen into out/
 #   make gallery    design-system PNGs (tokens, type, screens) for every theme
 #   make design-system[-check]  keep the Design System artifact in sync
+#   make figma-check  exit 1 if the Figma file needs a re-sync (figma-accept after)
+#   make figma-payload TASK=screens   use_figma script for one Figma build task
 #   make watch      rebuild and relaunch on every save
 BUILD   ?= build
 SCREEN  ?= home
@@ -15,7 +17,7 @@ SIM      = $(BUILD)/lcd-sim
 ARGS     = --screen $(SCREEN) --fixture $(FIXTURE) $(if $(THEME),--theme $(THEME))
 JOBS    ?= $(shell getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)
 
-.PHONY: all build run shot shots gallery design-system design-system-accept design-system-check watch clean
+.PHONY: all build run shot shots gallery design-system design-system-accept design-system-check figma-tree figma-check figma-accept figma-payload watch clean
 all: build
 
 $(BUILD)/Makefile:
@@ -68,6 +70,21 @@ design-system-accept:
 
 design-system-check: build
 	@python3 -I scripts/design_system.py --check
+
+# The LVGL object tree of every screen state, for the Figma build.
+figma-tree: build
+	@mkdir -p out/tree
+	@for s in home mining activity bitcoin settings; do $(SIM) --screen $$s --dump out/tree/$$s.json >/dev/null || exit 1; done
+	@for f in overheat block-found; do $(SIM) --screen home --fixture fixtures/$$f.json --dump out/tree/$$f.json >/dev/null || exit 1; done
+
+figma-check: figma-tree
+	@python3 -I scripts/figma_sync.py --check
+
+figma-accept: figma-tree
+	@python3 -I scripts/figma_sync.py --accept
+
+figma-payload: figma-tree
+	@python3 -I scripts/figma_payload.py $(TASK)
 
 watch:
 	@scripts/watch.sh $(ARGS) --zoom $(ZOOM)

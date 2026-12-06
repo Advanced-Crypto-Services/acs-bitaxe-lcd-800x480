@@ -88,6 +88,7 @@ endif()
 set(SIM_SOURCES
   src/sim_main.cpp
   src/gallery.cpp
+  src/tree_dump.cpp
   src/sim_display.cpp
   src/fixture.cpp
   src/stubs/lvgl_port_sim.cpp

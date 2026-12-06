@@ -17,6 +17,7 @@
 #include "sim_display.h"
 #include "fixture.h"
 #include "gallery.h"
+#include "tree_dump.h"
 #include "BAP.h"
 #include "NVS.h"
 #include "UIThemes.h"
@@ -45,6 +46,7 @@ struct Options {
     std::string fixture = SIM_DIR "/fixtures/default.json";
     std::string dataDir = SIM_DATA_DIR;
     std::string screenshot;
+    std::string dump;
     std::string nvsFile;
     int theme = -1;
     bool headless = false;
@@ -69,6 +71,7 @@ void usage() {
         "  --theme NAME|N     acs, bitaxe-red, jade, blue, solo-satoshi, solo-mining-co, tbc, tbc-alt\n"
         "  --strict-theme     exit with code 3 if the theme falls back (missing assets)\n"
         "  --screenshot FILE  render headless, write a PNG, then exit\n"
+        "  --dump FILE        render headless, write the LVGL object tree as JSON, then exit\n"
         "  --settle MS        virtual time to run before the screenshot (default: 1500)\n"
         "  --headless         no window (use with --screenshot)\n"
         "  --zoom N           window scale factor (default: 1)\n"
@@ -88,6 +91,7 @@ bool parse(int argc, char** argv, Options& o) {
         else if (a == "--fixture") o.fixture = next("--fixture");
         else if (a == "--data") o.dataDir = next("--data");
         else if (a == "--screenshot") { o.screenshot = next("--screenshot"); o.headless = true; }
+        else if (a == "--dump") { o.dump = next("--dump"); o.headless = true; }
         else if (a == "--settle") o.settleMs = atoi(next("--settle"));
         else if (a == "--headless") o.headless = true;
         else if (a == "--zoom") o.zoom = atoi(next("--zoom"));
@@ -203,6 +207,10 @@ int main(int argc, char** argv) {
     if (!opt.screenshot.empty()) {
         lv_refr_now(nullptr);
         if (sim_display_save_png(opt.screenshot.c_str())) printf("[sim] wrote %s\n", opt.screenshot.c_str());
+        else rc = 1;
+    }
+    if (!opt.dump.empty()) {
+        if (tree_dump(opt.dump.c_str())) printf("[sim] wrote %s\n", opt.dump.c_str());
         else rc = 1;
     }
     sim_display_shutdown();
