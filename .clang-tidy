@@ -1,0 +1,13 @@
+# Static analysis for the firmware sources. Needs build/compile_commands.json,
+# which idf.py build writes. Run with: idf.py clang-check (Espressif clang),
+# or clang-tidy -p build main/<file>.cpp.
+Checks: >-
+  -*,
+  bugprone-*,
+  clang-analyzer-*,
+  performance-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions
+WarningsAsErrors: ''
+# Report headers in main/ and include/ only, not ESP-IDF or managed components.
+HeaderFilterRegex: '/(main|include)/[^/]+$'

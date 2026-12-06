@@ -25,7 +25,7 @@ idf_component_register(
     "Clock.cpp"
     "modelPresets.cpp"
     "lcdSettings.cpp"
-    "homeScreen.cpp"
+    "homescreen.cpp"
     "activityScreen.cpp"
     "btcStats.cpp"
     "miningStatsScreen.cpp"

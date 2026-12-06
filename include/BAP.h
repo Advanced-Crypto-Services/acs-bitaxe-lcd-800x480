@@ -10,7 +10,9 @@
 
 
 
+#ifndef PSRAM_ATTR  // the desktop simulator defines it empty
 #define PSRAM_ATTR __attribute__((section(".psram")))
+#endif
 
 #define BAP_TX 16
 #define BAP_RX 15

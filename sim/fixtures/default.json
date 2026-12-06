@@ -1,0 +1,118 @@
+{
+  "_comment": "Mock state for the LCD simulator. Values are illustrative, not measured. Units follow what esp-miner sends over BAP: voltage/current in mV/mA, domainVoltage in mV, temperatures in C, hashrate in GH/s.",
+  "time": "2026-12-06T14:32:00",
+  "wifi": {
+    "connected": true,
+    "ssid": "ACS-Lab",
+    "ip": "192.168.1.50",
+    "scan": [
+      {
+        "ssid": "ACS-Lab",
+        "rssi": -48
+      },
+      {
+        "ssid": "ACS-Guest",
+        "rssi": -63
+      },
+      {
+        "ssid": "Warehouse-2G",
+        "rssi": -77
+      }
+    ]
+  },
+  "nvs": {
+    "uiFlags/firstBoot": 0,
+    "uiSettings/tutorialDone": 1,
+    "uiThemes/themePreset": 0,
+    "uiSettings/timeOffsetH": "-6",
+    "uiSettings/timeOffsetM": "0"
+  },
+  "flags": {
+    "startupDone": 1,
+    "overheatMode": 0,
+    "foundBlock": 0
+  },
+  "network": {
+    "ssid": "ACS-Lab",
+    "ipAddress": "192.168.1.50",
+    "wifiStatus": "Connected!",
+    "poolUrl": "public-pool.io",
+    "fallbackUrl": "solo.ckpool.org",
+    "poolPort": 21496,
+    "fallbackPort": 3333
+  },
+  "mining": {
+    "hashrate": 512.4,
+    "historicalHashrate": 498.7,
+    "efficiency": 23.1,
+    "bestDiff": "48.2M",
+    "sessionDiff": "3.91M",
+    "shares": 1842,
+    "acceptedShares": 1838,
+    "rejectedShares": 4,
+    "rejectRatePercent": 0.22
+  },
+  "monitoring": {
+    "temperatures": [
+      58.5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "asicFrequency": 525,
+    "fanSpeed": 4380,
+    "fanSpeedPercent": 62,
+    "powerStats": {
+      "voltage": 5080,
+      "current": 2310,
+      "power": 11.8,
+      "domainVoltage": 1190
+    },
+    "asicInfo": 1,
+    "uptime": 273600,
+    "targetDomainVoltage": 1200,
+    "vregTemp": 49.0
+  },
+  "status": {
+    "theme": "THEME_ACS_DEFAULT",
+    "preset": "balanced",
+    "serialNumber": "SIM-000001",
+    "chipModel": "BM1366",
+    "firmwareVersion": "v1.0.7-sim",
+    "boardInfo": "204"
+  },
+  "api": {
+    "btcPriceUSD": 98450,
+    "networkHashrate": 8.1e+20,
+    "networkDifficulty": 109000000000000.0,
+    "blockHeight": 927312,
+    "difficultyProgressPercent": 41.7,
+    "difficultyChangePercent": 2.3,
+    "remainingBlocksToDifficultyAdjustment": 1175,
+    "remainingTimeToDifficultyAdjustment": 705000,
+    "fastestFee": 12,
+    "halfHourFee": 9,
+    "hourFee": 7,
+    "economyFee": 4,
+    "minimumFee": 2
+  },
+  "mempool": {
+    "priceUSD": 98450,
+    "networkHashrate": 8.1e+20,
+    "networkDifficulty": 109000000000000.0,
+    "blockHeight": 927312,
+    "difficultyProgressPercent": 41.7,
+    "difficultyChangePercent": 2.3,
+    "remainingBlocksToDifficultyAdjustment": 1175,
+    "remainingTimeToDifficultyAdjustment": 705000,
+    "fastestFee": 12,
+    "halfHourFee": 9,
+    "hourFee": 7,
+    "economyFee": 4,
+    "minimumFee": 2
+  }
+}

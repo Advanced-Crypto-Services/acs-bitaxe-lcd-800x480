@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  firmware:
+    name: firmware
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Keep esp_idf_version in step with dependencies.lock and .devcontainer/Dockerfile.
+      - uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: v5.1.4
+          target: esp32s3
+          # dependencies.lock is format 2.0.0, which the component manager 1.x
+          # in the v5.1.4 image cannot read. Keep in step with the Dockerfile.
+          command: pip install -q "idf-component-manager~=2.0" && idf.py build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: |
+            build/*.bin
+            build/bootloader/bootloader.bin
+            build/partition_table/partition-table.bin
+          if-no-files-found: error
+
+  simulator:
+    name: simulator
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends cmake zlib1g-dev
+      # Headless build: SDL2 is not installed, so the sim builds without a window.
+      - run: make -C sim build
+      - run: make -C sim shots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simulator-screenshots
+          path: sim/out/*.png
+          if-no-files-found: error
