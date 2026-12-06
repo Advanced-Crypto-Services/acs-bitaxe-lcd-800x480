@@ -5,6 +5,18 @@ The Display has a UI built around making the Bitaxe easier to setup for new user
 
 - more information here: https://help.advancedcryptoservices.com/en/collections/12812285-bitaxe-support
 
+## Desktop Simulator
+Iterate on screen designs without building or flashing. The `sim/` folder runs the real UI code in a desktop window or renders headless PNG screenshots.
+
+```bash
+cd sim
+make run          # window
+make watch        # rebuild + relaunch on save
+make shot         # out/home.png
+```
+
+See [sim/README.md](sim/README.md).
+
 ## Initial Setup Made Easy
 ![initial setup](https://github.com/user-attachments/assets/c2dd6f02-b743-44c3-b04e-cb0f09b9aa46)
 

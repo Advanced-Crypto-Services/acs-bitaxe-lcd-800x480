@@ -1,0 +1,5 @@
+{
+  "extends": "default.json",
+  "flags": { "overheatMode": 1 },
+  "monitoring": { "temperatures": [78.0, 0, 0, 0, 0, 0, 0, 0], "fanSpeedPercent": 100, "vregTemp": 92.0 }
+}
