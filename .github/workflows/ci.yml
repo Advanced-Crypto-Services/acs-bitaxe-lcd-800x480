@@ -16,6 +16,9 @@ jobs:
         with:
           esp_idf_version: v5.1.4
           target: esp32s3
+          # dependencies.lock is format 2.0.0, which the component manager 1.x
+          # in the v5.1.4 image cannot read. Keep in step with the Dockerfile.
+          command: pip install -q "idf-component-manager~=2.0" && idf.py build
       - uses: actions/upload-artifact@v4
         with:
           name: firmware
