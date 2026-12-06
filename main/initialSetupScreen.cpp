@@ -119,8 +119,6 @@ static void finishSetup(const char* btcAddress)
             strcpy((char*)BAPStratumUrlMainBuffer, "public-pool.io");
             Serial0.printf("BAPStratumUrlMainBuffer: %s\n", (char*)BAPStratumUrlMainBuffer);
             buildStratumUser((char*)BAPStratumUserMainBuffer, BAP_STRATUM_USER_MAIN_BUFFER_SIZE, btcAddress);
-            strcpy((char*)BAPStratumPortMainBuffer, "21496");
-            Serial0.printf("BAPStratumPortMainBuffer: %s\n", (char*)BAPStratumPortMainBuffer);
             Serial0.printf("BAPStratumUserMainBuffer: %s\n", (char*)BAPStratumUserMainBuffer);
             strcpy((char*)BAPStratumPassMainBuffer, "x");
             Serial0.printf("BAPStratumPassMainBuffer: %s\n", (char*)BAPStratumPassMainBuffer);
@@ -155,7 +153,7 @@ static void finishSetup(const char* btcAddress)
             // Public-Pool.io PASSWORD
             writeDataToBAP((uint8_t*)BAPStratumPassMainBuffer, strlen((char*)BAPStratumPassMainBuffer), BAP_STRATUM_PASS_MAIN_BUFFER_REG);
             // Public-Pool.io PORT
-            writeDataToBAP((uint8_t*)BAPStratumPortMainBuffer, sizeof(BAPStratumPortMainBuffer), BAP_STRATUM_PORT_MAIN_BUFFER_REG);
+            writeDataToBAP((uint8_t*)BAPStratumPortMainBuffer, BAP_STRATUM_PORT_MAIN_BUFFER_SIZE, BAP_STRATUM_PORT_MAIN_BUFFER_REG);
             // CK pool fallback URL
             writeDataToBAP((uint8_t*)BAPStratumUrlFallbackBuffer, strlen((char*)BAPStratumUrlFallbackBuffer), BAP_STRATUM_URL_FALLBACK_BUFFER_REG);
             // CK pool fallback USER
@@ -163,7 +161,7 @@ static void finishSetup(const char* btcAddress)
             // CK pool fallback PASSWORD
             writeDataToBAP((uint8_t*)BAPStratumPassFallbackBuffer, strlen((char*)BAPStratumPassFallbackBuffer), BAP_STRATUM_PASS_FALLBACK_BUFFER_REG);
             // CK pool fallback PORT
-            writeDataToBAP((uint8_t*)BAPStratumPortFallbackBuffer, sizeof(BAPStratumPortFallbackBuffer), BAP_STRATUM_PORT_FALLBACK_BUFFER_REG);
+            writeDataToBAP((uint8_t*)BAPStratumPortFallbackBuffer, BAP_STRATUM_PORT_FALLBACK_BUFFER_SIZE, BAP_STRATUM_PORT_FALLBACK_BUFFER_REG);
         }
         // set asic settings
             setBalancedPreset(); 

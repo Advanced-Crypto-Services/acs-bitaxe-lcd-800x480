@@ -396,9 +396,12 @@ static void saveButtonEventHandler(lv_event_t* e) {
                 return;
             }
             const char* stratumUser = lv_textarea_get_text(settingsTextAreas.stratumUserTextArea);
-            if (stratumUser && strlen(stratumUser) > 0) {
+            // Skip, do not cut: a cut pool user mines for the wrong account.
+            size_t userLen = stratumUser ? strlen(stratumUser) : 0;
+            if (userLen > BAP_STRATUM_USER_MAX_LEN) {
+                Serial.printf("Pool user too long (%u > %d), not sent\n", (unsigned)userLen, BAP_STRATUM_USER_MAX_LEN);
+            } else if (userLen > 0) {
                 memset(BAPStratumUserMainBuffer, 0, BAP_STRATUM_USER_MAIN_BUFFER_SIZE);
-                size_t userLen = __min(strlen(stratumUser), (size_t)BAP_STRATUM_USER_MAX_LEN);
                 memcpy(BAPStratumUserMainBuffer, stratumUser, userLen);
                 writeDataToBAP(BAPStratumUserMainBuffer, userLen, BAP_STRATUM_USER_MAIN_BUFFER_REG);
                 delay(10);
@@ -474,11 +477,14 @@ static void saveButtonEventHandler(lv_event_t* e) {
                 return;
             }
             const char* stratumUserFallback = lv_textarea_get_text(settingsTextAreas.stratumUserTextAreaFallback);
-            if (stratumUserFallback && strlen(stratumUserFallback) > 0) {
+            // Skip, do not cut: a cut pool user mines for the wrong account.
+            size_t userLen = stratumUserFallback ? strlen(stratumUserFallback) : 0;
+            if (userLen > BAP_STRATUM_USER_MAX_LEN) {
+                Serial.printf("Pool user too long (%u > %d), not sent\n", (unsigned)userLen, BAP_STRATUM_USER_MAX_LEN);
+            } else if (userLen > 0) {
                 memset(BAPStratumUserFallbackBuffer, 0, BAP_STRATUM_USER_FALLBACK_BUFFER_SIZE);
-                size_t userLen = __min(strlen(stratumUserFallback), (size_t)BAP_STRATUM_USER_MAX_LEN);
                 memcpy(BAPStratumUserFallbackBuffer, stratumUserFallback, userLen);
-                writeDataToBAP(BAPStratumUserFallbackBuffer, strlen((char*)BAPStratumUserFallbackBuffer), BAP_STRATUM_USER_FALLBACK_BUFFER_REG);
+                writeDataToBAP(BAPStratumUserFallbackBuffer, userLen, BAP_STRATUM_USER_FALLBACK_BUFFER_REG);
                 delay(10);
             }
             lvgl_port_unlock();
