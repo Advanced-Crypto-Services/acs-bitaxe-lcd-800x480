@@ -1,7 +1,7 @@
 #pragma once
 
 #include <Arduino.h>
-#include "Time.h"
+#include <time.h>  // was "Time.h", which only resolved on case-insensitive file systems
 //#include "DateStrings.h"
 #include "BAP.h"
 #include "wifiFeatures.h"
