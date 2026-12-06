@@ -36,6 +36,7 @@ Run all commands from this `sim/` folder.
 | Save a PNG of one screen | `make shot SCREEN=home` → `out/home.png` |
 | Save PNGs of every screen | `make shots` |
 | Design-system PNGs for every theme | `make gallery` → `out/gallery/<theme>/*.png` |
+| Files for the Design System artifact | `make design-system`, then `make design-system BLOBS=...` |
 | Use another state | `make run FIXTURE=fixtures/overheat.json` |
 | Use another theme | `make run THEME=bitaxe-red` |
 | Bigger window | `make run ZOOM=2` |
@@ -93,3 +94,13 @@ Check on a device before you merge UI changes. Use `idf.py app-flash` so you do 
 ## Adding a new firmware source file
 
 If you add a UI `.cpp` file to `main/CMakeLists.txt`, also add it to `FW_SOURCES` in `sim/CMakeLists.txt`. If the file calls new hardware APIs, add a shim in `shims/` or a stub in `src/stubs/`.
+
+## Design System artifact
+
+`scripts/design_system.py` builds the files of the "ACS Bitaxe LCD" Design System artifact from the firmware: colour tokens parsed from `main/UIThemes.cpp`, layout and type tokens, `DESIGN.md`, component cards and every screen rendered per theme. It runs in two phases, because the artifact's pages refer to images by their upload ids:
+
+1. `make design-system` renders the screens and writes `out/design-system/assets.json`, the list of images to upload.
+2. Upload the images, save a map of each key to its upload id as JSON, then run `make design-system BLOBS=<that file>`. This writes `out/design-system/project/`, ready to publish.
+
+To re-sync, ask Claude Code to "re-sync the ACS Bitaxe LCD design system". It runs both phases and publishes only the changed files.
+

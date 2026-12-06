@@ -4,6 +4,7 @@
 #   make shot       headless PNG of one screen into out/
 #   make shots      PNGs of every screen into out/
 #   make gallery    design-system PNGs (tokens, type, screens) for every theme
+#   make design-system [BLOBS=file]  files for the Design System artifact
 #   make watch      rebuild and relaunch on every save
 BUILD   ?= build
 SCREEN  ?= home
@@ -14,7 +15,7 @@ SIM      = $(BUILD)/lcd-sim
 ARGS     = --screen $(SCREEN) --fixture $(FIXTURE) $(if $(THEME),--theme $(THEME))
 JOBS    ?= $(shell getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)
 
-.PHONY: all build run shot shots gallery watch clean
+.PHONY: all build run shot shots gallery design-system watch clean
 all: build
 
 $(BUILD)/Makefile:
@@ -53,6 +54,10 @@ gallery: build
 		done; \
 		[ -d out/gallery/$$t ] && echo "[gallery] $$t"; \
 	done; true
+
+# Phase 1 renders and lists the images to upload; phase 2 (BLOBS=) writes the files.
+design-system: build
+	@python3 -I scripts/design_system.py $(if $(BLOBS),--blobs $(BLOBS))
 
 watch:
 	@scripts/watch.sh $(ARGS) --zoom $(ZOOM)
