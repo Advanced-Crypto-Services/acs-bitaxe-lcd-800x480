@@ -79,6 +79,20 @@ static void backButtonEventHandler(lv_event_t* event);
 
 static void finishSetup(const char* btcAddress);
 
+// Longest Bitcoin address: bech32m (taproot) and P2WSH addresses are 62 characters.
+#define BTC_ADDRESS_MAX_LEN 62
+
+// The pool user is "<address>.ACSBitaxeTouch". With a 62-character address that is
+// 77 characters, over BAP_STRATUM_USER_MAX_LEN. Drop the worker name in that case:
+// the pool still pays the address, and a cut address would pay no one.
+static void buildStratumUser(char* out, size_t outSize, const char* btcAddress)
+{
+    int len = snprintf(out, outSize, "%s.ACSBitaxeTouch", btcAddress);
+    if (len < 0 || len > BAP_STRATUM_USER_MAX_LEN) {
+        snprintf(out, outSize, "%s", btcAddress);
+    }
+}
+
 static void finishSetup(const char* btcAddress)
 {
     Serial0.println("Address is valid");
@@ -104,9 +118,7 @@ static void finishSetup(const char* btcAddress)
             // set URL, USER, Password primary
             strcpy((char*)BAPStratumUrlMainBuffer, "public-pool.io");
             Serial0.printf("BAPStratumUrlMainBuffer: %s\n", (char*)BAPStratumUrlMainBuffer);
-            snprintf((char*)BAPStratumUserMainBuffer, BAP_STRATUM_USER_MAIN_BUFFER_SIZE, "%s.ACSBitaxeTouch", btcAddress);
-            strcpy((char*)BAPStratumPortMainBuffer, "21496");
-            Serial0.printf("BAPStratumPortMainBuffer: %s\n", (char*)BAPStratumPortMainBuffer);
+            buildStratumUser((char*)BAPStratumUserMainBuffer, BAP_STRATUM_USER_MAIN_BUFFER_SIZE, btcAddress);
             Serial0.printf("BAPStratumUserMainBuffer: %s\n", (char*)BAPStratumUserMainBuffer);
             strcpy((char*)BAPStratumPassMainBuffer, "x");
             Serial0.printf("BAPStratumPassMainBuffer: %s\n", (char*)BAPStratumPassMainBuffer);
@@ -114,7 +126,7 @@ static void finishSetup(const char* btcAddress)
             // set URL, USER, Password fallback
             strcpy((char*)BAPStratumUrlFallbackBuffer, "solo.ckpool.org");
             Serial0.printf("BAPStratumUrlFallbackBuffer: %s\n", (char*)BAPStratumUrlFallbackBuffer);
-            snprintf((char*)BAPStratumUserFallbackBuffer, BAP_STRATUM_USER_FALLBACK_BUFFER_SIZE, "%s.ACSBitaxeTouch", btcAddress);
+            buildStratumUser((char*)BAPStratumUserFallbackBuffer, BAP_STRATUM_USER_FALLBACK_BUFFER_SIZE, btcAddress);
             Serial0.printf("BAPStratumUserFallbackBuffer: %s\n", (char*)BAPStratumUserFallbackBuffer);
             strcpy((char*)BAPStratumPassFallbackBuffer, "x");
             Serial0.printf("BAPStratumPassFallbackBuffer: %s\n", (char*)BAPStratumPassFallbackBuffer);
@@ -141,7 +153,7 @@ static void finishSetup(const char* btcAddress)
             // Public-Pool.io PASSWORD
             writeDataToBAP((uint8_t*)BAPStratumPassMainBuffer, strlen((char*)BAPStratumPassMainBuffer), BAP_STRATUM_PASS_MAIN_BUFFER_REG);
             // Public-Pool.io PORT
-            writeDataToBAP((uint8_t*)BAPStratumPortMainBuffer, sizeof(BAPStratumPortMainBuffer), BAP_STRATUM_PORT_MAIN_BUFFER_REG);
+            writeDataToBAP((uint8_t*)BAPStratumPortMainBuffer, BAP_STRATUM_PORT_MAIN_BUFFER_SIZE, BAP_STRATUM_PORT_MAIN_BUFFER_REG);
             // CK pool fallback URL
             writeDataToBAP((uint8_t*)BAPStratumUrlFallbackBuffer, strlen((char*)BAPStratumUrlFallbackBuffer), BAP_STRATUM_URL_FALLBACK_BUFFER_REG);
             // CK pool fallback USER
@@ -149,7 +161,7 @@ static void finishSetup(const char* btcAddress)
             // CK pool fallback PASSWORD
             writeDataToBAP((uint8_t*)BAPStratumPassFallbackBuffer, strlen((char*)BAPStratumPassFallbackBuffer), BAP_STRATUM_PASS_FALLBACK_BUFFER_REG);
             // CK pool fallback PORT
-            writeDataToBAP((uint8_t*)BAPStratumPortFallbackBuffer, sizeof(BAPStratumPortFallbackBuffer), BAP_STRATUM_PORT_FALLBACK_BUFFER_REG);
+            writeDataToBAP((uint8_t*)BAPStratumPortFallbackBuffer, BAP_STRATUM_PORT_FALLBACK_BUFFER_SIZE, BAP_STRATUM_PORT_FALLBACK_BUFFER_REG);
         }
         // set asic settings
             setBalancedPreset(); 
@@ -850,6 +862,7 @@ static void showBtcAddressField(lv_obj_t* poolContainer) {
     lv_obj_set_size(btcAddressTextArea, 260, 72);
     lv_obj_align(btcAddressTextArea, LV_ALIGN_TOP_MID, 0,40 );
     lv_textarea_set_placeholder_text(btcAddressTextArea, "bc1...");
+    lv_textarea_set_max_length(btcAddressTextArea, BTC_ADDRESS_MAX_LEN);
     //lv_textarea_set_text(btcAddressTextArea, "bc1qnp980s5fpp8l94p5cvttmtdqy8rvrq74qly2yrfmzkdsntqzlc5qkc4rkq");
     lv_obj_set_style_text_font(btcAddressTextArea, theme->fontMedium16, LV_PART_MAIN);
     lv_obj_set_style_text_color(btcAddressTextArea, theme->textColor, LV_PART_MAIN);
