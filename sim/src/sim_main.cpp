@@ -16,6 +16,7 @@
 #include "sim_clock.h"
 #include "sim_display.h"
 #include "fixture.h"
+#include "gallery.h"
 #include "BAP.h"
 #include "NVS.h"
 #include "UIThemes.h"
@@ -47,6 +48,7 @@ struct Options {
     std::string nvsFile;
     int theme = -1;
     bool headless = false;
+    bool strictTheme = false;
     int settleMs = 1500;
     int zoom = 1;
 };
@@ -62,8 +64,10 @@ void usage() {
     printf(
         "usage: lcd-sim [options]\n"
         "  --screen NAME      home | mining | activity | bitcoin | settings (default: home)\n"
+        "                     gallery pages: tokens | type\n"
         "  --fixture FILE     JSON state to show (default: fixtures/default.json)\n"
         "  --theme NAME|N     acs, bitaxe-red, jade, blue, solo-satoshi, solo-mining-co, tbc, tbc-alt\n"
+        "  --strict-theme     exit with code 3 if the theme falls back (missing assets)\n"
         "  --screenshot FILE  render headless, write a PNG, then exit\n"
         "  --settle MS        virtual time to run before the screenshot (default: 1500)\n"
         "  --headless         no window (use with --screenshot)\n"
@@ -89,6 +93,7 @@ bool parse(int argc, char** argv, Options& o) {
         else if (a == "--zoom") o.zoom = atoi(next("--zoom"));
         else if (a == "--nvs") o.nvsFile = next("--nvs");
         else if (a == "--verbose") sim_log_verbose = 1;
+        else if (a == "--strict-theme") o.strictTheme = true;
         else if (a == "--theme") {
             const char* v = next("--theme");
             o.theme = -1;
@@ -117,8 +122,9 @@ void perSecond(bool fixedTime) {
 int main(int argc, char** argv) {
     Options opt;
     if (!parse(argc, argv, opt)) return 2;
-    ScreenType startScreen;
-    if (!screenFromName(opt.screen, startScreen)) { fprintf(stderr, "unknown screen '%s'\n", opt.screen.c_str()); return 2; }
+    ScreenType startScreen = activeScreenHome;
+    const bool galleryPage = gallery_is_page(opt.screen);
+    if (!galleryPage && !screenFromName(opt.screen, startScreen)) { fprintf(stderr, "unknown screen '%s'\n", opt.screen.c_str()); return 2; }
 
     sim_clock_set_virtual(opt.headless);
     SPIFFS.setRoot(opt.dataDir.c_str());
@@ -139,6 +145,11 @@ int main(int argc, char** argv) {
     initSpiffsDriver();
     initializeNVS();
     initializeTheme(loadThemeFromNVS());
+    if (opt.theme >= 0 && (int)getCurrentThemePreset() != opt.theme) {
+        fprintf(stderr, "[sim] theme '%s' is not available (missing assets); using '%s'\n",
+                kThemes[opt.theme], kThemes[(int)getCurrentThemePreset()]);
+        if (opt.strictTheme) return 3;
+    }
 
     if (ft.fixed) setTime(ft.hour, ft.minute, ft.second, ft.day, ft.month, ft.year);
     else keepClockTime();
@@ -156,6 +167,7 @@ int main(int argc, char** argv) {
         switchToScreen(activeScreenHome);
         if (startScreen != activeScreenHome) switchToScreen(startScreen);
     }
+    if (galleryPage) gallery_show(opt.screen);
 
     uint32_t last = millis();
     const uint32_t loopStart = last;

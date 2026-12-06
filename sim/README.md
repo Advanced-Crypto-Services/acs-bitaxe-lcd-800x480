@@ -35,11 +35,14 @@ Run all commands from this `sim/` folder.
 | Rebuild and relaunch on every save | `make watch` |
 | Save a PNG of one screen | `make shot SCREEN=home` → `out/home.png` |
 | Save PNGs of every screen | `make shots` |
+| Design-system PNGs for every theme | `make gallery` → `out/gallery/<theme>/*.png` |
 | Use another state | `make run FIXTURE=fixtures/overheat.json` |
 | Use another theme | `make run THEME=bitaxe-red` |
 | Bigger window | `make run ZOOM=2` |
 
 Screens: `home`, `mining`, `activity`, `bitcoin`, `settings`.
+
+Gallery pages: `tokens` (colour tokens, opacities, icons) and `type` (the six fonts with their line boxes). They read every value from the live theme, so they always match the firmware. `make gallery` renders both pages plus every screen for each theme, and skips themes whose assets are missing.
 
 In the window, click to touch. Press **S** to save a screenshot and **Q** to quit.
 

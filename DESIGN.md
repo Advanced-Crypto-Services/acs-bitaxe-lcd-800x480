@@ -141,7 +141,7 @@ Reuse these before you build something new. Add a new reusable component to this
 
 ## 9. Design workflow
 
-1. Start from the current screen: run `make -C sim shot SCREEN=<name>` and use the PNG as the base.
+1. Start from the current screen: run `make -C sim shot SCREEN=<name>` and use the PNG as the base. For tokens, fonts and icons, use `make -C sim gallery`; it renders the `tokens` and `type` pages from the real build for every theme.
 2. Design at 800x480, 1x. Name every colour by token and every text style by font token.
 3. Label each element with its LVGL type (label, image, container, bar, chart, button).
 4. Check the design against §1 before you write code.
@@ -169,7 +169,8 @@ The simulator builds LVGL from the same `sdkconfig` as the device. `sim/CMakeLis
 - SOLO_MINING_CO has malformed hex values in `UIThemes.cpp:177` (`0xc5900F1`, `0xffffffff`).
 - TBC uses `logo1 = "na.png"` with no `S:` prefix.
 - `temp40x40.png` is 16x36.
-- The fifth nav icon (bitcoin) sits on top of Home. The Settings icon ends at y 362, past the 360 px column.
+- TBC_ALT uses dark blue `#00448B` as primary on `#181410`, so icons and values have low contrast. Text at reduced opacity is also hard to read in BITAXE_RED.
+- The fifth nav icon (bitcoin) sits on top of Home, so Home is not visible on any theme. The Settings icon ends at y 362, past the 360 px column.
 - The home clock box is 672 px wide, wider than the 644 px main area.
 - `fontMedium16` is compiled from a file named `interMedium16_19px (1).c`. The real 16 px file is unused.
 - `include/lvgl_port_v8.h:7` and `include/fonts.h:4` include `include/lv_conf.h`. In a file that has already loaded LVGL, this redefines `LV_*` macros with `lv_conf.h` values, which differ from `sdkconfig` (default font, press effect, Montserrat sizes). The simulator copies this behaviour.
