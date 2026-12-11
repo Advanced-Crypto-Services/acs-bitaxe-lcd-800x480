@@ -43,6 +43,8 @@ Run all commands from this `sim/` folder.
 
 Screens: `home`, `mining`, `activity`, `bitcoin`, `settings`.
 
+The home screen is a carousel. `make shot SCREEN=home VIEW=4` renders one view to `out/home-view4.png`. Views: 0 time, 1 price, 2 network hashrate, 3 best difficulty, 4 difficulty, 5 next halving.
+
 Gallery pages: `tokens` (colour tokens, opacities, icons) and `type` (the six fonts with their line boxes). They read every value from the live theme, so they always match the firmware. `make gallery` renders both pages plus every screen for each theme, and skips themes whose assets are missing.
 
 In the window, click to touch. Press **S** to save a screenshot and **Q** to quit.

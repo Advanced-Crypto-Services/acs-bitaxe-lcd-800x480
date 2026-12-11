@@ -89,7 +89,8 @@ All fonts are Inter, made with `lv_font_conv`, range 32-126, with kerning pairs.
 | `fontExtraBold32` | 32 px | 38 | none | Values in boxes |
 | `fontExtraBold56` | 56 px | 68 | `°` | Large values |
 | `fontExtraBold72` | 72 px | 86 | none | Block height |
-| `fontExtraBold144` | 144 px | 173 | none | Clock only |
+| `fontExtraBold144` | 144 px | 173 | none | Clock, Touch 2.0 home numbers |
+| `fontExtraBold112` (Touch 2.0 palette, not in `uiTheme_t`) | 112 px | 89 | Space, digits and A-Z only | Touch 2.0 halving date only. Owner approval is still open (§12). |
 
 - The smallest text is 19 px. Do not go smaller; the panel is read from about arm's length.
 - `fontMedium16` is 19 px, not 16. Draw it at 19 px in wireframes.
@@ -111,7 +112,7 @@ All fonts are Inter, made with `lv_font_conv`, range 32-126, with kerning pairs.
 |---|---|---|
 | Drop shadow | Not allowed | Shadow cache is 0 (`sdkconfig:2498`). Software shadows are redrawn on every refresh. |
 | Blur, backdrop blur | Not possible | LVGL 8 has no blur. |
-| Gradient | 2 stops max, use rarely | Gradient cache is 0 and there is no dithering, so RGB565 bands. A mask gradient was removed "due to performance" (`UIScreens.cpp:621`). |
+| Gradient | 2 stops max, use rarely | Gradient cache is 0. Ordered dithering is on (`CONFIG_LV_DITHER_GRADIENT=y`) but an object must ask for it with `lv_obj_set_style_bg_dither_mode`; without it RGB565 bands. A mask gradient was removed "due to performance" (`UIScreens.cpp:621`). |
 | Opacity on a whole object or group | Not allowed | It needs a layer. The layer buffer is 1 KB (`sdkconfig:2500`), so LVGL draws it in many slow chunks. |
 | Image zoom or rotation | Not allowed | Software transform of every pixel on every redraw. |
 | Arcs, meters, canvas | Avoid | Anti-aliased arcs are costly. None are used today. |
@@ -138,6 +139,7 @@ Reuse these before you build something new. Add a new reusable component to this
 | Four-box grid | `quadContainer`, `quadContainerContent` | `UIScreens.cpp:150`, `:191` |
 | Line chart box | `graphContainer`, `graphContainerContent` | `UIScreens.cpp:2610`, `:2631` |
 | Overlays | confirm, overheat, block found | `UIScreens.cpp:1865`, `:1938`, `:2488` |
+| Touch 2.0 home carousel | `homeCarousel`, `homeCarouselShow`, `homeCarouselSetView` | `main/homeCarousel.cpp` |
 
 ## 9. Design workflow
 
@@ -176,3 +178,39 @@ The simulator builds LVGL from the same `sdkconfig` as the device. `sim/CMakeLis
 - `include/lvgl_port_v8.h:7` and `include/fonts.h:4` include `include/lv_conf.h`. In a file that has already loaded LVGL, this redefines `LV_*` macros with `lv_conf.h` values, which differ from `sdkconfig` (default font, press effect, Montserrat sizes). The simulator copies this behaviour.
 - Chart axis labels on the Mining screen use the default font (Montserrat 16), not an Inter token.
 - `LV_USE_DEMO_BENCHMARK 01` (octal 1) is on, and `main.cpp` includes the demos. That costs flash.
+
+## 12. Touch 2.0 home carousel (device test)
+
+The home screen is the first Touch 2.0 screen. It is a full-screen layer over the status bar and the nav rail. The other screens still use the rules above. The owner approved the look on the design boards; the points marked "open" need a decision after the device test.
+
+**Views.** Tap the screen to go to the next view: time, price, network hashrate, best difficulty, difficulty, next halving. The menu button (top right, 72x72 touch area) opens the current settings screen until the 2.0 menu exists.
+
+**Palette.** `touch2Palette_t` (`include/UIThemes.h`, values in `main/UIThemes.cpp`). The eight theme presets do not change this screen. This is an exception to rule 3.
+
+| Token | Value | Use |
+|---|---|---|
+| `bgTop`, `bgBottom` | `#181818`, `#050505` | Two-stop vertical background fade, with ordered dithering |
+| `ink` | `#ebe6dc` | Main number, status text, menu icon |
+| `muted` | `#a3a3a3` | Title, detail line, footer values |
+| `accent` | `#f7931a` | Unit next to the number, progress bar fill. It will become a user setting. |
+| `hairline` | `#262626` | Progress bar track |
+| `statusOk`, `statusBad` | `#4ade80`, `#f87171` | Footer dot |
+
+**Layout.** Text is placed by its baseline, centred on x 400.
+
+| Element | Font | Baseline or position |
+|---|---|---|
+| Title, capitals, 4 px letter spacing | `fontMedium16` | Baseline 102 |
+| Number, centred alone | `fontExtraBold144` | Baseline 264 |
+| Unit, 12 px right of the number | `fontExtraBold56` | Baseline 264 |
+| Halving date | `fontExtraBold112` | Baseline 252 |
+| Detail line | `fontMedium24` | Baseline 338 |
+| Progress bar, 320x4 (difficulty and halving only) | none | x 240, y 374 |
+| Footer: dot, status, hashrate, temperature | `fontMedium16` | Baseline 448 |
+| Menu icon, three 30x3 lines | none | Right edge 768, y 30 to 51 |
+
+**Open points.**
+
+- `fontExtraBold112` is a seventh font (rule 2). It holds 37 glyphs.
+- The full-screen fade is dithered on each redraw. Check the redraw speed and the dither pattern on the device.
+- `main/homescreen.cpp` (the old home) is still compiled but is not called. Remove it when the 2.0 home is accepted.

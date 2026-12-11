@@ -14,7 +14,8 @@ FIXTURE ?= fixtures/default.json
 THEME   ?=
 ZOOM    ?= 1
 SIM      = $(BUILD)/lcd-sim
-ARGS     = --screen $(SCREEN) --fixture $(FIXTURE) $(if $(THEME),--theme $(THEME))
+VIEW    ?=
+ARGS     = --screen $(SCREEN) --fixture $(FIXTURE) $(if $(THEME),--theme $(THEME)) $(if $(VIEW),--home-view $(VIEW))
 JOBS    ?= $(shell getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)
 
 .PHONY: all build run shot shots gallery design-system design-system-accept design-system-check figma-tree figma-check figma-accept figma-payload watch clean
@@ -31,7 +32,7 @@ run: build
 
 shot: build
 	@mkdir -p out
-	$(SIM) $(ARGS) --screenshot out/$(SCREEN).png
+	$(SIM) $(ARGS) --screenshot out/$(SCREEN)$(if $(VIEW),-view$(VIEW)).png
 
 shots: build
 	@mkdir -p out

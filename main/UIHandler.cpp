@@ -1,4 +1,5 @@
 #include "UIHandler.h"
+#include "homeCarousel.h"
 #include "lvgl_port_v8.h"
 #include <lvgl.h>
 #include <Arduino.h>
@@ -44,6 +45,7 @@ void switchToScreen(ScreenType newScreen)
     lv_obj_add_flag(screenObjs.activityMainContainer, LV_OBJ_FLAG_HIDDEN);
     lv_obj_add_flag(screenObjs.btcStatsMainContainer, LV_OBJ_FLAG_HIDDEN);
     lv_obj_add_flag(screenObjs.settingsMainContainer, LV_OBJ_FLAG_HIDDEN);
+    homeCarouselShow(newScreen == activeScreenHome);
     Serial.println("Settings Container Hidden");
     // Pause all active timers
     if (screenObjs.deviceStatsLabelsUpdateTimer) lv_timer_pause(screenObjs.deviceStatsLabelsUpdateTimer);

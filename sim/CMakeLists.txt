@@ -62,6 +62,7 @@ set(FW_SOURCES
   ${FW_MAIN}/UISharedAssets.cpp
   ${FW_MAIN}/UIThemes.cpp
   ${FW_MAIN}/homescreen.cpp
+  ${FW_MAIN}/homeCarousel.cpp
   ${FW_MAIN}/miningStatsScreen.cpp
   ${FW_MAIN}/activityScreen.cpp
   ${FW_MAIN}/btcStats.cpp
@@ -78,6 +79,7 @@ set(FW_SOURCES
   ${FW_MAIN}/interExtraBold56.c
   ${FW_MAIN}/interExtraBold72.c
   ${FW_MAIN}/interExtraBold144.c
+  ${FW_MAIN}/interExtraBold112.c
   "${FW_MAIN}/interMedium16_19px (1).c"
   ${FW_MAIN}/interMedium24.c
 )

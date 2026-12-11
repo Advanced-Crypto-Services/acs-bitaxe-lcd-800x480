@@ -41,6 +41,21 @@ typedef struct {
 
 
 
+// Touch 2.0 palette (home carousel). One dark look; the accent will become a user setting.
+typedef struct {
+    lv_color_t bgTop;        // Background fade, top stop
+    lv_color_t bgBottom;     // Background fade, bottom stop
+    lv_color_t ink;          // Main text (warm white)
+    lv_color_t muted;        // Titles, details, footer values
+    lv_color_t accent;       // Units and progress bar fill
+    lv_color_t hairline;     // Progress bar track
+    lv_color_t statusOk;     // Footer dot, mining
+    lv_color_t statusBad;    // Footer dot, not mining
+    lv_font_t* fontExtraBold112;  // Halving date only
+} touch2Palette_t;
+
+const touch2Palette_t* getTouch2Palette(void);
+
 // Function declarations
 void initializeTheme(themePreset_t preset);
 void setCustomTheme(uiTheme_t newTheme);

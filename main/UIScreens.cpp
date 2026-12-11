@@ -17,6 +17,7 @@
 #include "modelPresets.h"
 #include "lcdSettings.h"
 #include "homeScreen.h"
+#include "homeCarousel.h"
 #include "btcStats.h"
 #include "miningStatsScreen.h"
 #define MASK_WIDTH 300
@@ -740,7 +741,7 @@ void initalizeOneScreen()
     
     // Initialize screens without timers
     activityScreen();
-    homeScreen();
+    homeCarousel();   // Touch 2.0 home. It replaces homeScreen() and owns screenObjs.clockTimer.
     Serial.println("Home Screen Created");
     miningStatsScreen();
     Serial.println("Hashrate Graph Created");

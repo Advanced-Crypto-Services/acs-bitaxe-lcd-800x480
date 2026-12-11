@@ -11,6 +11,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <string>
+#include "homeCarousel.h"
 #include "Arduino.h"
 #include "SPIFFS.h"
 #include "sim_clock.h"
@@ -53,6 +54,7 @@ struct Options {
     bool strictTheme = false;
     int settleMs = 1500;
     int zoom = 1;
+    int homeView = 0;
 };
 
 const struct { const char* name; ScreenType type; } kScreens[] = {
@@ -70,6 +72,7 @@ void usage() {
         "  --fixture FILE     JSON state to show (default: fixtures/default.json)\n"
         "  --theme NAME|N     acs, bitaxe-red, jade, blue, solo-satoshi, solo-mining-co, tbc, tbc-alt\n"
         "  --strict-theme     exit with code 3 if the theme falls back (missing assets)\n"
+        "  --home-view N      home carousel view 0-5: time, price, network hashrate, best difficulty, difficulty, halving\n"
         "  --screenshot FILE  render headless, write a PNG, then exit\n"
         "  --dump FILE        render headless, write the LVGL object tree as JSON, then exit\n"
         "  --settle MS        virtual time to run before the screenshot (default: 1500)\n"
@@ -88,6 +91,7 @@ bool parse(int argc, char** argv, Options& o) {
             return argv[++i];
         };
         if (a == "--screen") o.screen = next("--screen");
+        else if (a == "--home-view") o.homeView = atoi(next("--home-view"));
         else if (a == "--fixture") o.fixture = next("--fixture");
         else if (a == "--data") o.dataDir = next("--data");
         else if (a == "--screenshot") { o.screenshot = next("--screenshot"); o.headless = true; }
@@ -170,6 +174,7 @@ int main(int argc, char** argv) {
         // what actually makes the home screen the active one.
         switchToScreen(activeScreenHome);
         if (startScreen != activeScreenHome) switchToScreen(startScreen);
+        else if (opt.homeView > 0) homeCarouselSetView((homeView_t)opt.homeView);
     }
     if (galleryPage) gallery_show(opt.screen);
 

@@ -6,6 +6,22 @@
 
 uiTheme_t currentTheme;
 
+// Touch 2.0 palette. Values come from the approved "Look2" design boards.
+static const touch2Palette_t touch2Palette = {
+    .bgTop = lv_color_hex(0x181818),
+    .bgBottom = lv_color_hex(0x050505),
+    .ink = lv_color_hex(0xebe6dc),
+    .muted = lv_color_hex(0xa3a3a3),
+    .accent = lv_color_hex(0xf7931a),
+    .hairline = lv_color_hex(0x262626),
+    .statusOk = lv_color_hex(0x4ade80),
+    .statusBad = lv_color_hex(0xf87171),
+    .fontExtraBold112 = &interExtraBold112,
+};
+
+const touch2Palette_t* getTouch2Palette(void) { return &touch2Palette; }
+
+
 // Default theme values (Original ACS green theme)
 static const uiTheme_t defaultTheme = {
     .primaryColor = lv_color_hex(0xA7F3D0),
