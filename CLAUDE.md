@@ -38,7 +38,7 @@ Read `DESIGN.md` before any UI, wireframe or design work. It holds the layout gr
 ## Keep the design system and Figma in sync (required)
 
 The code is the source of truth. Two mirrors must always match it:
-- the **"ACS Bitaxe LCD" Design System artifact** (https://claude.ai/artifact/LjAE6gbRkhcLKVoQ9cfBNa)
+- the **"ACS Bitaxe LCD" Design System artifact** (https://claude.ai/artifact/Me9niXoByZPvXrHcaF2djT)
 - the **Figma file "ACS Bitaxe V2"** (https://www.figma.com/design/CN1rOa29DX0lZefxL5KAo1)
 
 A change affects the design if it touches a UI file in `main/` (screens, `UIThemes.cpp`, `UISharedAssets.cpp`, `UIScreens.cpp`, fonts), `include/UIThemes.h`, an image in `data/`, `DESIGN.md`, the `CONFIG_LV_*` lines in `sdkconfig`, or the gallery and generator in `sim/`.

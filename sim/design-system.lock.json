@@ -1,289 +1,315 @@
 {
  "artifact": {
-  "slug": "9fc08ef9-b648-441c-9fb8-32a3e495472b",
+  "slug": "a726b567-cf2a-47bb-a597-222164662116",
   "title": "ACS Bitaxe LCD",
-  "url": "https://claude.ai/artifact/LjAE6gbRkhcLKVoQ9cfBNa"
+  "url": "https://claude.ai/artifact/Me9niXoByZPvXrHcaF2djT"
  },
  "assets": {
   "Backgrounds/UIBackgroundACSDEFAULT.png": {
-   "blob": "fd81929f06e6322cf5fb193481b0e745",
+   "blob": "a2003f84e67e5278cc7237f0bd5e1f0b",
    "sha256": "781e5f8419a14f6e59c11deae7c0fe36a0e0c8419db4696ba764ded5ef15857f"
   },
   "Backgrounds/UIBackgroundBITAXERED.png": {
-   "blob": "e00684993543d63a38e089360c94e77a",
+   "blob": "a3a9af2e003332a34c39b5fd4398ca93",
    "sha256": "764b3c28c1cfc5a4fe28dc6c5ce9adc98fe36f78d658d29a74c9887a21559fce"
   },
   "Backgrounds/UIBackgroundTBC.png": {
-   "blob": "2a79274f6c1fa9479b12d9465740c718",
+   "blob": "1aa3e4fd050caa40df5a83d4e532327d",
    "sha256": "3e555f1aa6f34b4d365e5d044bc2d372b2f7e9666d9d886a56eea0810da6d47e"
   },
   "Icons/activity.png": {
-   "blob": "c2f3194beadac7d2116cd8c3a954fe18",
+   "blob": "c0cdd9acd2f0274d7290d351159ba640",
    "sha256": "e9b21f8c4a5e1ae30d8e93323a65aeb86d090cceb88ba837b6541c83d10a9a41"
   },
   "Icons/bitcoin.png": {
-   "blob": "ecb925e66745288ace3bafde0845d063",
+   "blob": "8189845f688c57d6f5794c8511be24fc",
    "sha256": "a7421bca6b13428c8b545e7014914f861e55fe8746cc190d566bca8647d67ae2"
   },
   "Icons/bitcoin40x40.png": {
-   "blob": "37a40f78526b658ac7b829c2ef32e967",
+   "blob": "470510de5829881d1b531d5f8deeff88",
    "sha256": "4ae55f88eb8d57f7b2489c46feec7626941d3f887a1781ddb994e422809ff9f8"
   },
   "Icons/brightness40x40.png": {
-   "blob": "58be910c9266ae6965dda60875bfcc3c",
+   "blob": "3082b2dc913694e8354cd964ad0a3956",
    "sha256": "9de0f6f93e53db8e1464a886ccf489459c4a1aa1dc2c89e2140121d4aeee4395"
   },
   "Icons/cpu40x40.png": {
-   "blob": "9314afa3000e1615f42cc7a6b46b25c5",
+   "blob": "423fa335d122f8d4e5e4fc6dc054c5a4",
    "sha256": "bb3690c4080ef75d15d1cf337819ef9fa954a9264cb841e9e9312f2958f3e26d"
   },
   "Icons/house.png": {
-   "blob": "39ec3ab4f3459af0a7f5d86097f10a69",
+   "blob": "074e47f396e76ec2b85a9e85883a91ec",
    "sha256": "76f1b89c0414a291205ea503b3b7307bbb7819aabadd6ddd634664287568af9a"
   },
   "Icons/pickaxe.png": {
-   "blob": "86dd2c34d804e25d13730751c2dd5f7b",
+   "blob": "da49f896c1acc3b408d6afcabb10cea8",
    "sha256": "100225d36004f5c7a36e6d2fc8771209ab2ba5ac44c05fd33360a159c748f326"
   },
   "Icons/plugZap40x40.png": {
-   "blob": "4e95677de9924d43078c721bb0934827",
+   "blob": "0c83781d823ce005d8c76a3916c77ff7",
    "sha256": "d790797cffb87d3a588bd8332c9db246f27614c69dbf64b3f072a5b01d23b437"
   },
   "Icons/settings56by56.png": {
-   "blob": "bce4266309172c891d74d833e293c55d",
+   "blob": "ce0901876feeb663489189be8a4d12a4",
    "sha256": "29801404198382baec0de5549f7253b514b45e6949d46de7320b310d9461468e"
   },
+  "Icons/slots56x56.png": {
+   "blob": "214c02828820ea34e8796a307cfe7b2c",
+   "sha256": "68ec113fbd75bcf3b926027afb64899166c1c6463b836dd9afa4cac6a6e82199"
+  },
   "Icons/temp40x40.png": {
-   "blob": "6b895af358e788ada18ba7e3e2dc0528",
+   "blob": "50b1f109d3698fa0922c91580752b50e",
    "sha256": "d194bfd028bed5c00ce3b73331347c981c2822a5b6f21a78270ac1f6428a2806"
   },
   "Icons/wifi40x40.png": {
-   "blob": "5c61f8c0a89386ce9101229d37ba4e58",
+   "blob": "3b79e88078ad5b06a51347ca27ed2f63",
    "sha256": "15e1988e4205b25e3c3bd93ed13bc8bc9907fbc9e3d3ba1a9f77ad2f31594160"
   },
   "Logos/Logos.png": {
-   "blob": "869f62b5678717098e56de756a0b216a",
+   "blob": "d7f1e7fd605f12301222e240e154ed0c",
    "sha256": "23f9639282003bbc6fef2f8e750f0c2854bcd841d13993a3f3ef1449d063f9e7"
   },
   "Logos/TBCLogo.png": {
-   "blob": "206c29f47f63b7a8bb2323a4121f3215",
+   "blob": "6b92334969a486e1080859beb19cb619",
    "sha256": "54ba2adc38e9887d2bc23cc01c6a56146b7d5b3a645ffb297521dbb937806221"
   },
   "Logos/openSourceBitcoinMining.png": {
-   "blob": "8c1e377f8202d408a68bcc09a65c3f26",
+   "blob": "ad289b0b79107849545fb5f18048045f",
    "sha256": "7bf4ac4a26b3a7d42d89300e83c8fa261cee01c565fc4e5ecfe8f9ca50a504de"
   },
   "Logos/publicPool200x200.png": {
-   "blob": "84b6571c6cc543e63dfb4e6244dd2822",
+   "blob": "da8ff0a5b9d69202363413b3b4acfbaa",
    "sha256": "ac928c60be74f926423c34de6648eb7c277e1882711fb8b8332c65bc28fbac24"
   },
   "Logos/soloMiningCo.png": {
-   "blob": "973cc761a42230429fa06e749bc1f265",
+   "blob": "56f4ab2944dbe0ab554c7dc21e617b10",
    "sha256": "530c1227ec25d6b1cf96f025274a4bb6fbcc0d4b2111f888ca4747a13f905eec"
   },
   "Screens/acs/activity.png": {
-   "blob": "8913f4efd3321b3dc180112d60d9895e",
-   "sha256": "b97c35da94bfb7608a3c2965f893be6d16936c4618fc485c32177e9671c32a7f"
+   "blob": "ffcc9b6e7f5040b0f29faaf0b29270fc",
+   "sha256": "e7ad072f66589de698e5db30430d92c598925da51b2e02e054d9578f754fd6ee"
   },
   "Screens/acs/bitcoin.png": {
-   "blob": "2f7e73d4dd324bcb2dd46115dd85804a",
-   "sha256": "a93d12e40acbefe62e81e735f400cfdbe6fae9e80e14eb0ac41085114d3d31da"
+   "blob": "61f473b196e1dd03dd609c12911dc33a",
+   "sha256": "f7f2db03fd6aa9f3afba01cecd463736d6885be9fdf8413f8cc7f60155f639b3"
   },
   "Screens/acs/block-found.png": {
-   "blob": "47801811a4f5edd9264c853e69b1b7c4",
+   "blob": "54eb8747558da0d64daba380fe119b7f",
    "sha256": "e028d50714ac77049fecf53f369fb4650b28a437a21c2c79a0a63d5a51813f8c"
   },
   "Screens/acs/home.png": {
-   "blob": "39699ff46f59076108a1a6a469439ff9",
-   "sha256": "18c52ccd146a31678bc000df93ccaf188d1f1485f8a84ac88bc933fc0e749a62"
+   "blob": "40b35895c99b70b5dd1f1c951edcdfc1",
+   "sha256": "c95e1faa83a70ae395e2be79d1c1a7822ced6eabf2bd459f8166b3d9dd7b85f8"
   },
   "Screens/acs/mining.png": {
-   "blob": "e06f63b1e5e630fb62c8a64b8b8a6f61",
-   "sha256": "39297b40b8f7669b5f4fa4b6bd2f64fa1a9bcb562fa6a83b4cda3f436a757976"
+   "blob": "781b9e35d56c7931c3ccdb3730b9ffd1",
+   "sha256": "2de388cdccf85b98dd9bdf17a777be8b983d966d3f5da98467a8a50d507e22dc"
   },
   "Screens/acs/overheat.png": {
-   "blob": "c1db3be90c5447d3725194ce42cfb6cb",
+   "blob": "f994b77e19fe4c83da2d69e5bf1a1e03",
    "sha256": "10bdf9a5a9bf84cfffb193356c0b02935b98680fdeb72d4b3c6218f436f6fd9f"
   },
   "Screens/acs/settings.png": {
-   "blob": "7fd6ce5c5a5adf53c5bf627c2c6c93e7",
-   "sha256": "1f911fe6f09cd6b51980bcf9538a0dd427b5e83b1f8cbed5a5257dcbc408affb"
+   "blob": "3ae50b77725156a064602df0fd4da91c",
+   "sha256": "dc0bfe423b9ec8a3dac008dfe7030c05937d9a52b121893c717774d4cdf3892d"
+  },
+  "Screens/acs/slots.png": {
+   "blob": "b9e4d495d690ccba83bea8cada9d50d2",
+   "sha256": "f1fb87bfd532bbb08fcc7ab9546bedd22e185c1ded909ad9f2c5b5b4f72833c0"
   },
   "Screens/acs/tokens.png": {
-   "blob": "827220b4bf27012be55f9fd9e9d25fdb",
+   "blob": "097abde09429bb5aa81a0ec93036920e",
    "sha256": "2110d15a6742fd22bd575993880ee86e7754a6ac2f43940293cda4e82f761a4a"
   },
   "Screens/acs/type.png": {
-   "blob": "6021c784ee9b6c5bba5da725ebfd3986",
+   "blob": "f1d27199899ccb50adf18914a437dfad",
    "sha256": "f67bb9edfa70922047ebc84b46567a00631d28f4f54ee80db8d71d84b5c611e0"
   },
   "Screens/bitaxe-red/activity.png": {
-   "blob": "2edb26aca0757bcceae8ada085c0b3f0",
-   "sha256": "cadedd3bbb1e28682508ac72224faf7e96fe0650d2d64888c80cd74d0e9ffe87"
+   "blob": "fdd33d4747a94229adcfd4ff5f56ea6e",
+   "sha256": "1ba27dd9c46a54d705287a4266459bfe88028e48dfa2f20587b549cd4197a706"
   },
   "Screens/bitaxe-red/bitcoin.png": {
-   "blob": "2b08643752d31f128aebc8542b999c74",
-   "sha256": "2c1c08441786a95775c3168eb21a6e5e37a03625e3c1300cbf118294775dd49f"
+   "blob": "6ec46b4cf7a814fba703414ab716f988",
+   "sha256": "d9afde68200b5ee4827f8e9a03c039f9b2cfea514d8d02f68a76977c229046a1"
   },
   "Screens/bitaxe-red/block-found.png": {
-   "blob": "eca23a0820326eca190fa204d1ff786e",
+   "blob": "f9a518b688406e07b78e6dce98187d0f",
    "sha256": "b33795dbb8873ea744f466a2612236493414e1368eb1bfd32ed3965036b0bdfa"
   },
   "Screens/bitaxe-red/home.png": {
-   "blob": "ccb30447eae2706855364eec1d236f41",
-   "sha256": "51bf87aab76dd253a9bff516a17e2831727874f3b3fe33c42b39f955539bb63d"
+   "blob": "6ea74284f29242d29c27488137d6d3ac",
+   "sha256": "12e87cc43ab282211d0787862f322f517fcbc52cd68423171c9b78e55fb23960"
   },
   "Screens/bitaxe-red/mining.png": {
-   "blob": "e9d52b29bfa23e97a303e7a12e2ac33e",
-   "sha256": "5729d830ee60d57a82df10d1cc54b63cdaa853d9e25773e223af237392ff28b3"
+   "blob": "1a0a421e1224855b7394261eb38af156",
+   "sha256": "77ecd982a11091b25cccb3e15d893a504afb36b97309dd00faad1be709349414"
   },
   "Screens/bitaxe-red/overheat.png": {
-   "blob": "747abf193912586ab12c719a8e15d815",
+   "blob": "98bf2d2a23d5d13552292ac245a87790",
    "sha256": "7cdacbe2d5e2c857bdbd546778ca8537e459275ce0f42ce31310c71d3382dc46"
   },
   "Screens/bitaxe-red/settings.png": {
-   "blob": "27851e0f3bc2973d0a42361993b859af",
-   "sha256": "fe6f3e189d9891f3734e67127b596d5f75705ae08752c80533c4f907c301f9fc"
+   "blob": "7462f959c1546b0d34a25aa37b1da998",
+   "sha256": "674c352fd4b7133f2b9e17232ca3bfe11e4ea136e7daf3334d1a82e97fedaa0e"
+  },
+  "Screens/bitaxe-red/slots.png": {
+   "blob": "b397c0707aa9086c761bb38935585b83",
+   "sha256": "88abec6d930f03d47cb05480cf8ae67d5dd374bb2d87cce77182b4370560edf0"
   },
   "Screens/bitaxe-red/tokens.png": {
-   "blob": "f94ad74f4c822d9cde720b0e2ae17cf6",
+   "blob": "0ad3de3bc1bac3de7caa9306a3846105",
    "sha256": "958075b2d9e66c375b5b911201d7e1e3174255cfbf2b5b43edbed421504c87b8"
   },
   "Screens/bitaxe-red/type.png": {
-   "blob": "761f9cadc8e4527bf06b512f9483dab6",
+   "blob": "e517e9ceb2f17e8166da1138859f68c1",
    "sha256": "b936b3eef8b37b2e65541f4b68465bf5df06adbde7b3b13b1c3a221627425278"
   },
   "Screens/solo-mining-co/activity.png": {
-   "blob": "fb629a3418bdf569260185ead32ec3a5",
-   "sha256": "bf4f6fd4f5ee82e3995dff857ada7c97a8ffe792af911f43f54442637be75913"
+   "blob": "e46c42a78552f0f855afd20d59204f14",
+   "sha256": "d8b3572e86039161d7fa9701d0fe90266656f4093875a2f5794280228ca3822b"
   },
   "Screens/solo-mining-co/bitcoin.png": {
-   "blob": "42a0ac84463f16fa1abf6329b330d1f8",
-   "sha256": "0354818dd1adbecc8f0ba07c4c865c8edbe52e3712076efc05b823eb6f704a2d"
+   "blob": "6539ef557d192185d2dcdf4db254614c",
+   "sha256": "744b3a19289ce7055a1eb2ffb392abd7cf68034a90f9e2ee934327ddbd01042d"
   },
   "Screens/solo-mining-co/block-found.png": {
-   "blob": "1c2868ea0c3f9419d5e3167df1a0371c",
+   "blob": "099338d5b4972cb329b9a2ff774b529c",
    "sha256": "fbae48c847052bb9098cf90cc97da5e73b2ccb14425d6e02eac0e84187b416eb"
   },
   "Screens/solo-mining-co/home.png": {
-   "blob": "d541f934dafda2d80938fc8235ec7983",
-   "sha256": "5c4e6261e1e863281b079df75046a220e964ef238a4293922dd6f3dcef747383"
+   "blob": "54e61a240b0c3d4df267ce1bd4d23cc8",
+   "sha256": "e799d52fbc366f147f40f6d59cb0c9e4425ace571ad55a04559de7423b34c4d9"
   },
   "Screens/solo-mining-co/mining.png": {
-   "blob": "95d9c223e66da13a099b6af9ccb983e0",
-   "sha256": "422228217b6bd104f31523584231d02426699cd4370d32ec6432e0288e7459f0"
+   "blob": "c8a5d2410f8497925ea2fe73aaa00155",
+   "sha256": "77159686091a3ff04404977bd9c0714f169e52463bd15dae1610e8d60032da93"
   },
   "Screens/solo-mining-co/overheat.png": {
-   "blob": "775caa439823fa35aca641a79cf307d1",
+   "blob": "7c826dafd93249d60faf69c0ca5254e5",
    "sha256": "e86a0c743c5444339396b42ecee2ed57bca6fac822569e02004ede6160ffdd99"
   },
   "Screens/solo-mining-co/settings.png": {
-   "blob": "6c002e6a6bf177c1d99c5e81e99ec6d6",
-   "sha256": "2a1a9f5ccff33d0dfeb3b80dd5d9109a13558b157941fb6dd8ccc3c93f7359f9"
+   "blob": "d74981f6636a5acf37bc693849d7e106",
+   "sha256": "e7e0dd1af4f4f86498bfc2f4b394fdc4caf081075bd259354944d430b273ee59"
+  },
+  "Screens/solo-mining-co/slots.png": {
+   "blob": "48a970ff075b91bf507a685ba30d735b",
+   "sha256": "8ee33294d452080a80e8003ac305f4331902ccf0543a2e8098bf828cc3eec98c"
   },
   "Screens/solo-mining-co/tokens.png": {
-   "blob": "5fe2347bf977dd008e2f633550bb466c",
+   "blob": "dde96fdc61440e871bc4686c39b74eb3",
    "sha256": "2502085ef2f7ae8fffdc5d4ab9f9e85ca4492bddb79639c422e65439a17c29be"
   },
   "Screens/solo-mining-co/type.png": {
-   "blob": "cebbcb509292ba52e6c4d223936d7c39",
+   "blob": "c0173a57b3fff85325e1c348da6c1aae",
    "sha256": "c9dc3ef97a2493377de6e83ea0acc59839e31f3e4b15a6d40892603966d674a0"
   },
   "Screens/tbc-alt/activity.png": {
-   "blob": "5313307ded52ec814127f65c326ef824",
-   "sha256": "e2c5a59a223ab080bdf69ce781d450ece14afef30ed47617975d0218f497a64d"
+   "blob": "98b78a8928529edca08ea193b83d3cbd",
+   "sha256": "9476ca511503fd67eab2873e9e3b44817dd84157242179dbd409125fc8c7cb84"
   },
   "Screens/tbc-alt/bitcoin.png": {
-   "blob": "974ca4cf2037fa0a2d56817aee3b5830",
-   "sha256": "addedea1e55822abb747335215ebb8e37cd6c4f405ad8542607c2ae9307e93d9"
+   "blob": "95dd08e525f48a13a409c353f4c0be83",
+   "sha256": "7bf5bde4a472eec4edc9f831e38d967c0817a64b3a7599767ea6be815064d6ff"
   },
   "Screens/tbc-alt/block-found.png": {
-   "blob": "fe4f92b6291913c1ac29351ccdacc4f4",
+   "blob": "b7048c8af5a9fbe6246d30e1940ec074",
    "sha256": "b48956fad0ef45ee4823a7ef8f84c147f5a8b0f31d0831c7e13fcfca0a05b67a"
   },
   "Screens/tbc-alt/home.png": {
-   "blob": "b629fcb89282593a6c2549a19a22ef20",
-   "sha256": "dbcbb3132f47254e49b7400c84b8388fccba8c880dff5af7dce8863bed90d5fe"
+   "blob": "a0c59f5f688c2cd73bb5620f4668aa76",
+   "sha256": "3851f057957002e76ef4e4e6b7c930bd2900fb9e82eb7ed9ab93029ecab52919"
   },
   "Screens/tbc-alt/mining.png": {
-   "blob": "5a9441b85eeb4869b50e02c73e46a6fb",
-   "sha256": "ce692c44bd7b7ac24b976fbf3226932594430d0c576bf3b928c4ea9a61fd434c"
+   "blob": "cf307fecb467591adc9082a08b8e1407",
+   "sha256": "dbcadb71aee418e76b7fc46a350bfc3c9a2ec422f085e791e815171addb0f7b1"
   },
   "Screens/tbc-alt/overheat.png": {
-   "blob": "bf17541cac32bd71f88ffd5c516169ae",
+   "blob": "4accbb0f6c4dbc32d145661f336962c8",
    "sha256": "ef4616cc2843bd30b87c716e99c2e48ab28acf7fff5fe3b584c57af05af2babf"
   },
   "Screens/tbc-alt/settings.png": {
-   "blob": "3c5adcff1f03229e2e345c0dee8d7208",
-   "sha256": "58d6a972cbc45e3bfdd46c7a03194bc9445dbea6e3e5d3db18d1ded962ec4108"
+   "blob": "71d154ed967d421d5f1fb78893d0a4be",
+   "sha256": "7d6abacfcff863fb1c96f40f7d4f25188dad3dc4f167e1c84adcfd2dec23bfa1"
+  },
+  "Screens/tbc-alt/slots.png": {
+   "blob": "381bfc49a637ac669d811d7408aca3b4",
+   "sha256": "5126e14b00e46992701f42428ac704383d9f66105ead1a98ea38715865ed5afd"
   },
   "Screens/tbc-alt/tokens.png": {
-   "blob": "8ba44a960c20ea961303e6d4e3dc103e",
+   "blob": "6ffe6a4e1fd279ac4bf0471ffe4c173c",
    "sha256": "e71ab8bc8d80e8cae3a30cd8023110c885af7eedc0e023fe7631c89aeb8b77ac"
   },
   "Screens/tbc-alt/type.png": {
-   "blob": "647b519eb74d1a55c82260d241564bb2",
+   "blob": "ab1b8fd71e1d2c74f2660f9b354ba966",
    "sha256": "3aba357120095f2f4a6a278cfb14982d3780f88900f92985253fa8d31fbb30dc"
   },
   "Screens/tbc/activity.png": {
-   "blob": "1043432fbbb361d078ab292ddba906a2",
-   "sha256": "399f90caca2d4eacff69a65804676c2fb4515c7a6b98349d4a05a2cc695baa22"
+   "blob": "9706673170a0c9a1c2d00e6332b104e9",
+   "sha256": "b491045179e8e09ec64b370674d20c049bccd77a51cbd9da3e361dac7903bdc2"
   },
   "Screens/tbc/bitcoin.png": {
-   "blob": "5a59b18f3b2f7293727c5e2eca8080ce",
-   "sha256": "1f1f78a1444e7b0722bc436ea8a7729bf2c238643e9a9f414e24012916606577"
+   "blob": "72ac8056bb7bce708def4ec91214fd13",
+   "sha256": "ba2f11307e255770679b2124972369e78a8fe229cebf0c13a4b8cf8d0116cdcc"
   },
   "Screens/tbc/block-found.png": {
-   "blob": "b67132c84a84b6c352295ab954c4b4e7",
+   "blob": "cba5795e814189b84b24d6e1b6954c31",
    "sha256": "1b5ec3c297f6e6cdf0a2bab19db5cc3a70d5e2d3b5d81ded4728b6ee5f921238"
   },
   "Screens/tbc/home.png": {
-   "blob": "5a7ea74363d7a5d72107008ec0582b65",
-   "sha256": "7d8d49e5171868cbde6f12932829c48845f155ad65b570070c566c42c543cf74"
+   "blob": "952f0c97d95680240c51e2736ddc5fec",
+   "sha256": "52cfa40c00d50434bdf5cf04d9ac68dd5b113fc4cd1c1428d64422308ed28fff"
   },
   "Screens/tbc/mining.png": {
-   "blob": "0c0a4d6d365657e04a603a8bfe5d3bb8",
-   "sha256": "a0905eea327ceb2c49faf7d9df29b39af97eea07b5d5c17343675a415308ff84"
+   "blob": "e297ac46724dee0a08b93f590f2e79fd",
+   "sha256": "42783ef909385b5a10e61be21ba5561a360391b60aed3fd28bd8a4417524a659"
   },
   "Screens/tbc/overheat.png": {
-   "blob": "0a706f1ecc9585b744411cf60f1fa97e",
+   "blob": "8fd50d89da684d92bdc1333852d5318a",
    "sha256": "3d58cc4ae24186f937bdd68f0e5c1cd0e412c7d7daf7a2b6a28115647bf61ab3"
   },
   "Screens/tbc/settings.png": {
-   "blob": "5e86a37d2d1223b47011ddef9b4da158",
-   "sha256": "6944ab8ab355bc380eb18f18d64cf7e05138f0a1ee18fd3448b4ab6a05e7b045"
+   "blob": "d5a814f651969a68777c949b3950609d",
+   "sha256": "89ccd0f2cf7f17d8f97d6823499eb49b46135a75b771cf12de660059186f03d2"
+  },
+  "Screens/tbc/slots.png": {
+   "blob": "6bce67a6c43abb8d5ee570bb7c5cb0fa",
+   "sha256": "dfeceb89b4cce379aa33497520126949503dd2aaa9ed2565cd7a3e2a36953354"
   },
   "Screens/tbc/tokens.png": {
-   "blob": "ae0f6a8ee028dfa191843d04db139aa3",
+   "blob": "b6bb963c790828dfeb4e913c4a8ef5e3",
    "sha256": "8cd5bb2be34d6ce3757960b308e620aba875b866b9cd6ce567121f34ba90c0b2"
   },
   "Screens/tbc/type.png": {
-   "blob": "94b4bf9133fdf5b46bfe59dcc051ee94",
+   "blob": "5d8bfc23a9e0c7c788c507f69f25755f",
    "sha256": "d87ff2a44963db75a18fbd7db59899e900daa954cb8bd9f0155547b36915ebec"
   }
  },
  "files": {
-  "DESIGN.md": "79a34c30913ec22459acb04880ad6c0edd18638bdb4c0473fdebd7767159b6a0",
+  "DESIGN.md": "43defc1699992a1249aff9d51bfda39f6a35ac58b07220624ae7924393c0fad1",
   "README.md": "866fcd718a9d284dc5c0814182eb8b8b81194497e11a5138516f82baf069e174",
   "assets/Backgrounds/README.md": "4ab97e373e26e9248c286594031a5c8ebf1dcc938f6ea1c594b624573b997eae",
   "assets/Icons/README.md": "6722239fc29fb7355ead1542069d8dd7666e27c8692b4ddd507aadf19fe67dd6",
   "assets/Logos/README.md": "c887375dd91b8e0cb70d01755111b585861808c62278c818aa0784415397232e",
-  "assets/Screens/README.md": "4127a5ba73bdcc2ab08695c7a2070aca7446dc3def5fe66d404f383561536bf8",
+  "assets/Screens/README.md": "48eebc9047a196fc640986bfc795294ae5fb5969810a76f8b3ed0a3a64960557",
   "components/BlockFoundOverlay/README.md": "772cad28bee2dd91873433691f1d8d62d606fc86f63f03ca639e2e41302fc82b",
-  "components/BlockFoundOverlay/preview.html": "f791a7978cc567efce0c5b528979d267fdf59008d16814bee354fd737f07b53f",
+  "components/BlockFoundOverlay/preview.html": "b7b3016e4fe459af45a7edf8e4d7fbf11be91217b51c03b2379b604a10239f55",
   "components/Cover/preview.html": "c6d49886a386904fe5634a249162b887c5cc810422d95f372d4f893e0e78b048",
   "components/GraphCard/README.md": "ec2327e4fd87c21b67edaeca96a1e950e1c36c92a2624466e2d7035ad02b3ee9",
-  "components/GraphCard/preview.html": "97ff18f2a3694ced28cadecd3e4e3512e3f61749297081bbc31b35f0c729420e",
-  "components/LeftNav/README.md": "1732f55db0b4d917e3cd119b4a786f602ccbaaaf85ede36e1eb7abdee403b755",
-  "components/LeftNav/preview.html": "8e89cec4173dc42286b30e4b54b31269c1da2ee88c21eb2780fbb98007fa5bd7",
+  "components/GraphCard/preview.html": "b97a093d40069640b1280a323c87f8ee2cbcf2fa40ce208055bb279d0c377f8d",
+  "components/LeftNav/README.md": "97745dff3cb89300268a95627d353fc968d3465e5ddeac7afd121cee257d5215",
+  "components/LeftNav/preview.html": "27750293d9d16ab741a056c00e152dbccb1a3eb406a7f43f446d0a4fb38d7dd3",
   "components/MainArea/README.md": "3cddb99ee6453a4bdc2acafd275be45aa82180992bb49a5593b5ff21e6044cf9",
-  "components/MainArea/preview.html": "d702ae217bee9f41f1c284026af896182f25bb8aaaa8a3a9b84d107905c6a38f",
+  "components/MainArea/preview.html": "20ad7dea4d48dc554f3df7a6c8e70b607a7ac75c0e4f60e510724f71d93cc393",
   "components/OverheatOverlay/README.md": "5dd2332a50c4ddb826891c4ac89d1dc998ab9eca359a6cf4cdaa586309ae5943",
-  "components/OverheatOverlay/preview.html": "3c57d8e81ba32c1e90fd440571300c03f04544391e0f3cc53219a495fee050c6",
+  "components/OverheatOverlay/preview.html": "1ccf97796ff24fbb0c62866547aa7179c384fe7ef8c151eadec949be1ab8ead2",
   "components/QuadGrid/README.md": "076293784404b5fa6a10ae517fc25cee9288d9f9bc6defca73091d6fecb60cbb",
-  "components/QuadGrid/preview.html": "520da135154360f3ae462c44fc30594e56aa4d1075d0e204b2c34a54a94c07df",
+  "components/QuadGrid/preview.html": "392ba82570ef5c4aa645a30f0bffe7d04054cfd01d13668997620a49912f56e7",
+  "components/SlotReels/README.md": "d5d0f9663acad4aab176c11f6ad9ff6145914dceec3c72ca2a5ce42d83e0b9d5",
+  "components/SlotReels/preview.html": "ba0243067c5b3c2338bbfdcde1e88da4100db54f72fef0a13ccd660cf78a11df",
   "components/StatusBar/README.md": "b27998e6a8ebffd368d982d8db0f019163ee4031ebca0ca6f58dbba76c663d61",
-  "components/StatusBar/preview.html": "b4f6dffc3d61ed277589cbf869147746b076974e74eb1f89f8da5084138acfa0",
-  "tokens.json": "478906bcd3ac2a160320efabe21d28e016204cace210f9b009e21b04af21443d"
+  "components/StatusBar/preview.html": "cfa277e3df8f5df1cf550b0ce96741d52326ca2d4e3cb91ad6eca20fdaa1739a",
+  "tokens.json": "ed3bc6876310b9fa0e7b81f138eb61f261c5e3afe623874ce1754ff84ed04a5c"
  }
 }

@@ -99,6 +99,8 @@ If you add a UI `.cpp` file to `main/CMakeLists.txt`, also add it to `FW_SOURCES
 
 `scripts/design_system.py` builds the files of the "ACS Bitaxe LCD" Design System artifact from the firmware: colour tokens parsed from `main/UIThemes.cpp`, layout and type tokens, `DESIGN.md`, component cards and every screen rendered per theme. `design-system.lock.json` (committed) records what was last published: each image's hash and upload id, and each generated file's hash.
 
+The artifact is https://claude.ai/artifact/Me9niXoByZPvXrHcaF2djT (slug in `ARTIFACT` at the top of the script). It belongs to the ACS claude.ai organization. A session signed in to another organization gets a 403 and cannot re-sync it. In that case, publish a new copy: create an artifact from the Design System type, upload every image (reset the lock to `{"artifact": {}, "assets": {}, "files": {}}`), run phase 2 without `INDEX`, and update `ARTIFACT`, this line and `CLAUDE.md`.
+
 | Task | Command |
 |---|---|
 | Is the artifact in sync with the code? | `make design-system-check` (exit 1 if not) |

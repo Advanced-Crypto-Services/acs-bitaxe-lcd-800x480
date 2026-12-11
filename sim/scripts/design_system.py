@@ -34,8 +34,8 @@ BIN = os.path.join(SIM, "build", "lcd-sim")
 FIXTURES = os.path.join(SIM, "fixtures")
 LOCK = os.path.join(SIM, "design-system.lock.json")
 LOCK_NEXT = os.path.join(OUT, "lock.next.json")
-ARTIFACT = {"slug": "9fc08ef9-b648-441c-9fb8-32a3e495472b", "title": "ACS Bitaxe LCD",
-            "url": "https://claude.ai/artifact/LjAE6gbRkhcLKVoQ9cfBNa"}
+ARTIFACT = {"slug": "a726b567-cf2a-47bb-a597-222164662116", "title": "ACS Bitaxe LCD",
+            "url": "https://claude.ai/artifact/Me9niXoByZPvXrHcaF2djT"}
 
 # themeName in UIThemes.cpp -> simulator theme id (same order as kThemes in sim_main.cpp)
 THEMES = [
@@ -49,9 +49,9 @@ THEMES = [
     ("THEME_TBC_ALT", "tbc-alt", "TBC Alt"),
 ]
 COLOR_FIELDS = ["primaryColor", "secondaryColor", "backgroundColor", "textColor", "borderColor"]
-PAGES = ["tokens", "type", "home", "mining", "activity", "bitcoin", "settings"]
+PAGES = ["tokens", "type", "home", "mining", "activity", "bitcoin", "settings", "slots"]
 OVERLAYS = [("overheat", "overheat.json"), ("block-found", "block-found.json")]
-ICONS = ["house.png", "pickaxe.png", "activity.png", "bitcoin.png", "settings56by56.png",
+ICONS = ["house.png", "pickaxe.png", "activity.png", "bitcoin.png", "slots56x56.png", "settings56by56.png",
          "bitcoin40x40.png", "plugZap40x40.png", "cpu40x40.png", "temp40x40.png",
          "brightness40x40.png", "wifi40x40.png"]
 LOGOS = ["Logos.png", "openSourceBitcoinMining.png", "TBCLogo.png", "soloMiningCo.png",
@@ -243,7 +243,7 @@ def tokens_json(themes, available, meta):
             tok("space-16", "16px", "Text inset inside boxes (quad titles and values, chart labels)."),
             tok("space-20", "20px", "Main area padding (theme default for this display)."),
             tok("space-24", "24px", "Screen margin and settings padding."),
-            tok("space-46", "46px", "Gap between the 56 px nav icons. Not a multiple of 4; keep it for the nav only."),
+            tok("space-nav", "20px", "Gap between the five 56 px nav icons (5 x 56 + 4 x 20 = 360)."),
         ]},
         "radius": {"tokens": [
             tok("radius-bar-sm", "8px", "Thin progress bars."),
@@ -364,7 +364,7 @@ COMPONENTS = [
      "Built by `statusBar()` in `main/UISharedAssets.cpp:184`. 800x49 at y 8. Each item is a 40 px icon (`icon-status`), a 4 px gap (`space-4`) and a `fontMedium16` label, 112 px wide (temperature and brightness 80), clipped. Wi-Fi sits at the right edge with a 48 px larger touch area.\n\nThe consumer supplies nothing: it reads miner data from BAP registers. Do not add items; the bar is full."),
     ("LeftNav", "Layout", "home", (0, 80, 100, 384),
      "The left navigation column of 56 px icons.",
-     "Built by `lvglTabIcons()` in `main/UISharedAssets.cpp:89`. 88x360 at x 0, y 90. Icons are 56 px (`icon-nav`) with a 46 px gap (`space-46`) and a touch area grown by 24 px. Tinted `primaryColor`.\n\nKnown issue: the bitcoin icon is placed on top of Home, so Home is not visible, and Settings ends at y 362, past the column."),
+     "Built by `lvglTabIcons()` in `main/UISharedAssets.cpp:89`. 88x360 at x 0, y 90. Five 56 px icons (`icon-nav`) with a 20 px gap (`space-nav`): Home or Bitcoin, Mining, Activity, Slots, Settings. Each touch area grows by 10 px per side (76x76, no overlap). Tinted `primaryColor`.\n\nThe first slot shows Bitcoin on the Home screen and Home on every other screen."),
     ("MainArea", "Layout", "home", (90, 80, 664, 380),
      "The content region every screen draws into: 644x360 with padding 20 and radius 10.",
      "Built by `mainContainer()` in `main/UISharedAssets.cpp:400`. x 100-744, y 90-450 (`main-x`, `main-y`, `main-width`, `main-height`), padding `space-20`, radius `radius-main`, border `border-main`. Inner area 604x320. Settings resizes it to 644x392.\n\nKnown issue: the Home clock box is 672 px wide, wider than the main area."),
@@ -374,6 +374,9 @@ COMPONENTS = [
     ("GraphCard", "Content", "mining", (90, 80, 664, 380),
      "A titled line chart of the last 50 samples.",
      "Built by `graphContainer()` and `graphContainerContent()` in `main/UIScreens.cpp:2610` and `:2631`. Box 632x352 with a 1 px outline. Chart 600x248, 50 points, 4 px `primaryColor` line, 4 px bottom border (`border-chart`). Title and current value `fontMedium24`; two footer labels `fontMedium16`. Charts update every 2 s, so the chart covers about 100 s.\n\nKnown issue: the axis labels use LVGL's default font (Montserrat 16), not an Inter style."),
+    ("SlotReels", "Content", "slots", (90, 80, 664, 380),
+     "The Lucky Block slot machine: three reels, a SPIN button and a result line.",
+     "Built by `slotScreen()` in `main/slotScreen.cpp`. Three 152x180 reels (radius 16, 1 px `borderColor`, fill `backgroundColor` at `backgroundOpacity`) and a 112x180 SPIN button in `primaryColor`. Symbols are text: `7`, `#` and `B` in `fontExtraBold144`, `BAR` in `fontExtraBold56`; two 12x16 bars turn the `B` into a Bitcoin sign. A spin steps the labels every 70 ms and stops the reels left to right; a win flashes the winning reels' border at 4 px. Players win points only, never sats.\n\nSee DESIGN.md section 12. The reel motion is the one approved exception to the no-animation rule: test it on a device."),
     ("OverheatOverlay", "Overlays", "overheat", (0, 0, 800, 480),
      "The warning shown over every screen when the ASIC overheats.",
      "Built by `showOverheatOverlay()` in `main/UIScreens.cpp:1938`. A full-screen panel with a `borderColor` outline: a centred `textColor` message and a SAVE AND REBOOT button at the bottom right. Shown by the fixture `sim/fixtures/overheat.json`."),
@@ -447,7 +450,7 @@ for (let y = 24; y <= 264; y += 16) for (let x = 504; x <= 936; x += 16) {
 """
 
 GROUP_READMES = {
-    "Screens": "# Screens\n\nEvery screen rendered by the firmware in the desktop simulator, per theme: `Screens/<theme>/<screen>.png`. Pages: `tokens` and `type` (the gallery), `home`, `mining`, `activity`, `bitcoin`, `settings`, and the `overheat` and `block-found` overlays. 800x480, exact panel pixels. Use them as the base for wireframes.\n",
+    "Screens": "# Screens\n\nEvery screen rendered by the firmware in the desktop simulator, per theme: `Screens/<theme>/<screen>.png`. Pages: `tokens` and `type` (the gallery), `home`, `mining`, `activity`, `bitcoin`, `settings`, `slots`, and the `overheat` and `block-found` overlays. 800x480, exact panel pixels. Use them as the base for wireframes.\n",
     "Icons": "# Icons\n\nThe firmware's icon PNGs from `data/`. Single-ink silhouettes with alpha: the firmware tints them with `primaryColor` at full strength, so the ink in the file is ignored. 56x56 for the nav, 40x40 for the status bar. `temp40x40.png` is really 16x36.\n",
     "Logos": "# Logos\n\nFull-colour brand marks from `data/`, shown as they are (not tinted). Used on the splash and setup screens.\n",
     "Backgrounds": "# Backgrounds\n\nFull-screen 800x480 background images from `data/`. Only one per screen: each decodes to 1.5 MB of PSRAM.\n",
