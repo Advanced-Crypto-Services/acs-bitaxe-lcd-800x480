@@ -22,6 +22,7 @@
 #define NVS_KEY_BTC_ADDRESS "btcAddress"
 #define NVS_KEY_TIME_OFFSET_HOURS "timeOffsetH"
 #define NVS_KEY_TIME_OFFSET_MINUTES "timeOffsetM"
+#define NVS_KEY_TIME_ZONE "timeZone"  // POSIX TZ rule, replaces timeOffsetH/M
 
 #define NVS_KEY_ASIC_CURRENT_FREQ "currentFq"
 #define NVS_KEY_ASIC_CURRENT_VOLTAGE "currentV"
