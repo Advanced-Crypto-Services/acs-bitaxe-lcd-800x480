@@ -70,20 +70,23 @@
   "Overlay/Overheat": "6009:74",
   "Overlay/Block found": "6009:79",
   "TextField": "6010:32",
-  "SettingsTabBar": "6010:82"
+  "SettingsTabBar": "6010:82",
+  "Icon/slots": "6029:32"
  },
  "inputs": {
   "themes": "3106d94f1f7df233072aec22f5d1cd54beea9a125eada34c1155d291ce3fc5b4",
-  "tree/home": "7dcffe35398516ec9354df952f59fe21185a4dca862c475c30149b5454b615da",
-  "tree/mining": "c2d40b997b920f827f7470f951e9c95a954751647b5aaa26cb93631536a8ec70",
-  "tree/activity": "d1466762f12ecc9d335cf22712aeb6d8b579b00f77d55f7c6a3a27e2641a05d9",
-  "tree/bitcoin": "cd09825a3e1664237e84b24bcb20dce3840198c3e25a80507d757a68b7861ad8",
-  "tree/settings": "43f5a6d1896c8cffbf3adba3868a03d1a41116a4a5c21eb579f7688df250ced6",
-  "tree/overheat": "5d76703f786ac2d651217a2e0e1b6ff56b448d829e7956959af551a12304d402",
-  "tree/block-found": "297d72683634718331280e34c49b2462bd38c66070caba622acc369df82be893",
-  "builder/components.js": "a23b6a0f649d1a56fbb579fadc4305006312e04739022c1799f4ae628f13c7bc",
-  "builder/lib.js": "7edc21a38adbf8067f095c82426752c29c2107d70dc1760cdc15f663ced78755",
-  "builder/screens.js": "5958773dcafeb3d2740311289017b6e48cf86b880161694f1d5185d26e313b71",
+  "tree/home": "e45acfb0ea596867f207c6ae160bcaea01fe2447197611068ed6949f43787011",
+  "tree/mining": "3e75c908f5299d8e2193d44e4f9d9faa261bc78ccc26f623a0c2f9290eacd4ea",
+  "tree/activity": "97b80ede800bc34f631eeba3a74a1199d3eb8ed63a954db7e506f864ce55b8a4",
+  "tree/bitcoin": "5a6a15edf3f66e47b5d5d17f863db0143b71d13225e69ec95a6949b60761e2c2",
+  "tree/settings": "7b22fa443d432bfb36bea7860a86fddb04e01e92e9e06de7b17251d6c643ab72",
+  "tree/overheat": "0e05bfea23590ae9f9912aaac8827b6b140ba8d920fec06168796d2d7a262852",
+  "tree/block-found": "9e592d5ae30a1a178ebc000fa0ca9a53e81b345efde7e00e80da1b48dc5ef5ab",
+  "tree/slots": "c2018c64ad22f98861c929c2293a65985ff48c3fc065a69d98298d9b1ad594dc",
+  "tree/slots-jackpot": "92d3bf4d21b2056194cccd61dd35cafcfb73644b96bad75f511e7778263cd452",
+  "builder/components.js": "02f14a85fb9f8d025a387c4ddf663393eeaf63ed2d5dbbdf723387e0f4a14f40",
+  "builder/lib.js": "fd12c8ec02c429e906b45556219060c899175874ca130f270dc29aef3a410287",
+  "builder/screens.js": "53dbb64fdd32b19c173346660e3f7c5d53265fa94832ad0a9189d3cee837ff96",
   "builder/settings.js": "0e4dc6c0d7e7691dc730e73183a59b9fd532d5a3ebd3a10ecf840daf6cae7d10"
  },
  "screens": {
@@ -106,7 +109,9 @@
   "Settings / PRESET": "6012:757",
   "Settings / THEME": "6012:818",
   "Settings / TIME": "6012:873",
-  "Settings / SAVE": "6012:953"
+  "Settings / SAVE": "6012:953",
+  "Slots": "6030:954",
+  "Slots / Jackpot": "6030:1013"
  },
  "foundations": {
   "Theme colours": "6012:1012",

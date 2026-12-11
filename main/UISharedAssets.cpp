@@ -148,7 +148,6 @@ void lvglTabIcons(lv_obj_t*parent)
   //  lv_obj_set_style_border_opa(tabActivity, LV_OPA_50, LV_PART_MAIN);
     lv_obj_add_event_cb(tabActivity, tabIconEventHandler, LV_EVENT_CLICKED, NULL);
 
-        
     tabSlots = lv_img_create(leftTab);
     lv_img_set_src(tabSlots, "S:/slots56x56.png");
     lv_obj_set_style_img_recolor(tabSlots, theme->primaryColor, LV_PART_MAIN);

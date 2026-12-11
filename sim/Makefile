@@ -75,6 +75,7 @@ design-system-check: build
 figma-tree: build
 	@mkdir -p out/tree
 	@for s in home mining activity bitcoin settings slots; do $(SIM) --screen $$s --dump out/tree/$$s.json >/dev/null || exit 1; done
+	@$(SIM) --screen slots --fixture fixtures/slots-jackpot.json --dump out/tree/slots-jackpot.json >/dev/null || exit 1
 	@for f in overheat block-found; do $(SIM) --screen home --fixture fixtures/$$f.json --dump out/tree/$$f.json >/dev/null || exit 1; done
 
 figma-check: figma-tree

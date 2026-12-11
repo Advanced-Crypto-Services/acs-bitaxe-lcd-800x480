@@ -56,10 +56,10 @@ struct Options {
     int zoom = 1;
 };
 
-const struct { const char* name; ScreenType type; } kScreens[] = {
-    {"home", activeScreenHome},         {"mining", activeScreenMining},
-    {"activity", activeScreenActivity}, {"bitcoin", activeScreenBitcoinNews},
-    {"settings", activeScreenSettings}, {"slots", activeScreenSlots},
+const struct { const char* name; ScreenType type;
+} kScreens[] = {
+    { "home", activeScreenHome },           { "mining", activeScreenMining },     { "activity", activeScreenActivity },
+    { "bitcoin", activeScreenBitcoinNews }, { "settings", activeScreenSettings }, { "slots", activeScreenSlots },
 };
 const char* kThemes[] = {"acs", "bitaxe-red", "jade", "blue", "solo-satoshi", "solo-mining-co", "tbc", "tbc-alt"};
 
@@ -175,7 +175,8 @@ int main(int argc, char** argv) {
     if (galleryPage) gallery_show(opt.screen);
     if (simSlotHaveResult) {
         uint8_t r[3];
-        for (int i = 0; i < 3; ++i) r[i] = (uint8_t)simSlotResult[i];
+        for (int i = 0; i < 3; ++i)
+            r[i] = (uint8_t)simSlotResult[i];
         slotShowResult(r);
     }
 

@@ -67,7 +67,7 @@ if (!have.has("LeftNav")) {
   set.name = "LeftNav";
   comps[0].x = 0; comps[0].y = 0; comps[1].x = 128; comps[1].y = 0;
   set.resize(216, 360); set.x = 0; set.y = Y + 100;
-  set.description = "lvglTabIcons() in UISharedAssets.cpp. 88x360 at x 0, y 90; 56 px icons at x 16, 46 px apart; touch area is 24 px larger. The first slot is Bitcoin on Home and Home on every other screen.";
+  set.description = "lvglTabIcons() in UISharedAssets.cpp. 88x360 at x 0, y 90; five 56 px icons at x 16 with a 20 px gap; each touch area is 10 px larger per side (76x76). The first slot is Bitcoin on Home and Home on every other screen.";
   made.LeftNav = set.id;
 }
 

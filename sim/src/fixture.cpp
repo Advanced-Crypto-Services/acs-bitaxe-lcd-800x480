@@ -11,7 +11,7 @@ void sim_nvs_set_str(const char* nsKey, const char* v);
 void sim_nvs_set_u32(const char* nsKey, uint32_t v);
 
 bool simSlotHaveResult = false;
-int simSlotResult[3] = {0, 0, 0};
+int simSlotResult[3] = { 0, 0, 0 };
 
 namespace {
 std::string readFile(const char* path) {
@@ -163,7 +163,8 @@ void apply(cJSON* root, FixtureTime* t) {
     if (cJSON* sl = cJSON_GetObjectItemCaseSensitive(root, "slots")) {
         cJSON* r = cJSON_GetObjectItemCaseSensitive(sl, "result");
         if (cJSON_IsArray(r) && cJSON_GetArraySize(r) == 3) {
-            for (int i = 0; i < 3; ++i) simSlotResult[i] = cJSON_GetArrayItem(r, i)->valueint;
+            for (int i = 0; i < 3; ++i)
+                simSlotResult[i] = cJSON_GetArrayItem(r, i)->valueint;
             simSlotHaveResult = true;
         }
     }

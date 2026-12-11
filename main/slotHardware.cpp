@@ -27,7 +27,8 @@ void slotLeverInit()
 
 bool slotLeverPulled()
 {
-    if (!leverReady) return false;
+    if (!leverReady)
+        return false;
 
     static int64_t releasedSince = 0;  // time the pin went high
     static int64_t pressedSince = 0;   // time the pin went low
@@ -40,13 +41,16 @@ bool slotLeverPulled()
     if (!pressed) {
         pressedSince = 0;
         fired = false;
-        if (releasedSince == 0) releasedSince = now;
-        if (now - releasedSince >= SLOT_LEVER_REARM_US) armed = true;
+        if (releasedSince == 0)
+            releasedSince = now;
+        if (now - releasedSince >= SLOT_LEVER_REARM_US)
+            armed = true;
         return false;
     }
 
     releasedSince = 0;
-    if (pressedSince == 0) pressedSince = now;
+    if (pressedSince == 0)
+        pressedSince = now;
     if (armed && !fired && now - pressedSince >= SLOT_LEVER_DEBOUNCE_US) {
         fired = true;
         armed = false;
@@ -57,7 +61,8 @@ bool slotLeverPulled()
 
 uint32_t slotRandom(uint32_t upperBound)
 {
-    if (upperBound == 0) return 0;
+    if (upperBound == 0)
+        return 0;
     // Rejection sampling avoids modulo bias.
     const uint32_t limit = UINT32_MAX - (UINT32_MAX % upperBound);
     uint32_t r;

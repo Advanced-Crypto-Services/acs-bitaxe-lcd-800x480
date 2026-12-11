@@ -34,7 +34,7 @@ const ICON = {
   "S:/house.png": "Icon/house", "S:/pickaxe.png": "Icon/pickaxe", "S:/activity.png": "Icon/activity",
   "S:/bitcoin.png": "Icon/bitcoin", "S:/settings56by56.png": "Icon/settings", "S:/bitcoin40x40.png": "Icon/bitcoin-40",
   "S:/plugZap40x40.png": "Icon/plug-zap-40", "S:/cpu40x40.png": "Icon/cpu-40", "S:/temp40x40.png": "Icon/temp-40",
-  "S:/brightness40x40.png": "Icon/brightness-40", "S:/wifi40x40.png": "Icon/wifi-40",
+  "S:/brightness40x40.png": "Icon/brightness-40", "S:/wifi40x40.png": "Icon/wifi-40", "S:/slots56x56.png": "Icon/slots",
   "S:/UIBackgroundACSDEFAULT.png": "Background/ACS Default", "S:/UIBackgroundBITAXERED.png": "Background/Bitaxe Red",
   "S:/UIBackgroundTBC.png": "Background/TBC", "S:/acsGreenUIPreview.png": "Image/Theme preview ACS",
 };

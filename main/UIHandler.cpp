@@ -45,7 +45,8 @@ void switchToScreen(ScreenType newScreen)
     lv_obj_add_flag(screenObjs.activityMainContainer, LV_OBJ_FLAG_HIDDEN);
     lv_obj_add_flag(screenObjs.btcStatsMainContainer, LV_OBJ_FLAG_HIDDEN);
     lv_obj_add_flag(screenObjs.settingsMainContainer, LV_OBJ_FLAG_HIDDEN);
-    if (slotsMainContainer) lv_obj_add_flag(slotsMainContainer, LV_OBJ_FLAG_HIDDEN);
+    if (slotsMainContainer)
+        lv_obj_add_flag(slotsMainContainer, LV_OBJ_FLAG_HIDDEN);
     Serial.println("Settings Container Hidden");
     // Pause all active timers
     if (screenObjs.deviceStatsLabelsUpdateTimer) lv_timer_pause(screenObjs.deviceStatsLabelsUpdateTimer);
@@ -64,7 +65,8 @@ void switchToScreen(ScreenType newScreen)
     lv_obj_clear_flag(tabActivity, LV_OBJ_FLAG_HIDDEN);
     lv_obj_clear_flag(tabBitcoinNews, LV_OBJ_FLAG_HIDDEN);
     lv_obj_clear_flag(tabSettings, LV_OBJ_FLAG_HIDDEN);
-    if (tabSlots) lv_obj_clear_flag(tabSlots, LV_OBJ_FLAG_HIDDEN);
+    if (tabSlots)
+        lv_obj_clear_flag(tabSlots, LV_OBJ_FLAG_HIDDEN);
     lv_obj_clear_flag(statusBarObj, LV_OBJ_FLAG_HIDDEN);
 
     Serial.println("All Tabs Shown");
@@ -76,7 +78,8 @@ void switchToScreen(ScreenType newScreen)
             lv_obj_add_flag(tabActivity, LV_OBJ_FLAG_HIDDEN);
             lv_obj_add_flag(tabBitcoinNews, LV_OBJ_FLAG_HIDDEN);
             lv_obj_add_flag(tabSettings, LV_OBJ_FLAG_HIDDEN);
-            if (tabSlots) lv_obj_add_flag(tabSlots, LV_OBJ_FLAG_HIDDEN);
+            if (tabSlots)
+                lv_obj_add_flag(tabSlots, LV_OBJ_FLAG_HIDDEN);
             lv_obj_add_flag(statusBarObj, LV_OBJ_FLAG_HIDDEN);
             splashScreen();
             break;
@@ -86,7 +89,8 @@ void switchToScreen(ScreenType newScreen)
             lv_obj_add_flag(tabActivity, LV_OBJ_FLAG_HIDDEN);
             lv_obj_add_flag(tabBitcoinNews, LV_OBJ_FLAG_HIDDEN);
             lv_obj_add_flag(tabSettings, LV_OBJ_FLAG_HIDDEN);
-            if (tabSlots) lv_obj_add_flag(tabSlots, LV_OBJ_FLAG_HIDDEN);
+            if (tabSlots)
+                lv_obj_add_flag(tabSlots, LV_OBJ_FLAG_HIDDEN);
             lv_obj_add_flag(statusBarObj, LV_OBJ_FLAG_HIDDEN);
             setupSettingsScreen();
             break;

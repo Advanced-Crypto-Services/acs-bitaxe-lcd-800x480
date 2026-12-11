@@ -19,6 +19,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include <algorithm>
+
 #include "BAP.h"
 #include "UIHandler.h"
 #include "UIScreens.h"
@@ -50,9 +52,10 @@ lv_timer_t* slotSpinTimer = nullptr;
 // Reel strip. Each symbol appears as many times as its weight:
 // # x8, BAR x5, Bitcoin x3, 7 x2 (18 stops).
 static const uint8_t kStrip[] = {
-    SLOT_SYMBOL_HASH, SLOT_SYMBOL_BAR,     SLOT_SYMBOL_HASH,    SLOT_SYMBOL_BITCOIN, SLOT_SYMBOL_HASH, SLOT_SYMBOL_BAR,
-    SLOT_SYMBOL_SEVEN, SLOT_SYMBOL_HASH,   SLOT_SYMBOL_BAR,     SLOT_SYMBOL_HASH,    SLOT_SYMBOL_BITCOIN, SLOT_SYMBOL_HASH,
-    SLOT_SYMBOL_BAR,  SLOT_SYMBOL_HASH,    SLOT_SYMBOL_SEVEN,   SLOT_SYMBOL_BAR,     SLOT_SYMBOL_HASH, SLOT_SYMBOL_BITCOIN,
+    SLOT_SYMBOL_HASH,    SLOT_SYMBOL_BAR,   SLOT_SYMBOL_HASH,    SLOT_SYMBOL_BITCOIN, SLOT_SYMBOL_HASH,
+    SLOT_SYMBOL_BAR,     SLOT_SYMBOL_SEVEN, SLOT_SYMBOL_HASH,    SLOT_SYMBOL_BAR,     SLOT_SYMBOL_HASH,
+    SLOT_SYMBOL_BITCOIN, SLOT_SYMBOL_HASH,  SLOT_SYMBOL_BAR,     SLOT_SYMBOL_HASH,    SLOT_SYMBOL_SEVEN,
+    SLOT_SYMBOL_BAR,     SLOT_SYMBOL_HASH,  SLOT_SYMBOL_BITCOIN,
 };
 static const uint8_t kStripLen = sizeof(kStrip) / sizeof(kStrip[0]);
 
@@ -66,8 +69,8 @@ static lv_obj_t* pointsLabel = nullptr;
 static lv_obj_t* resultLabel = nullptr;
 static lv_obj_t* spinsLabel = nullptr;
 
-static uint8_t reelPos[SLOT_REEL_COUNT] = {0, 6, 3};      // current strip index
-static uint8_t reelTarget[SLOT_REEL_COUNT] = {0, 6, 3};   // where each reel stops
+static uint8_t reelPos[SLOT_REEL_COUNT] = { 0, 6, 3 };     // current strip index
+static uint8_t reelTarget[SLOT_REEL_COUNT] = { 0, 6, 3 };  // where each reel stops
 static uint8_t reelStopStep[SLOT_REEL_COUNT];
 static uint16_t spinStep = 0;
 static bool spinning = false;
@@ -98,37 +101,62 @@ uint32_t slotPayout(const uint8_t reels[SLOT_REEL_COUNT])
     const uint8_t a = reels[0], b = reels[1], c = reels[2];
     if (a == b && b == c) {
         switch (a) {
-            case SLOT_SYMBOL_SEVEN: return 1000;  // 777 jackpot
-            case SLOT_SYMBOL_BITCOIN: return 500;
-            case SLOT_SYMBOL_BAR: return 100;
-            case SLOT_SYMBOL_HASH: return 50;
-            default: return 0;
+            case SLOT_SYMBOL_SEVEN:
+                return 1000;  // 777 jackpot
+            case SLOT_SYMBOL_BITCOIN:
+                return 500;
+            case SLOT_SYMBOL_BAR:
+                return 100;
+            case SLOT_SYMBOL_HASH:
+                return 50;
+            default:
+                return 0;
         }
     }
     uint8_t btc = 0;
     for (uint8_t i = 0; i < SLOT_REEL_COUNT; i++) {
-        if (reels[i] == SLOT_SYMBOL_BITCOIN) btc++;
+        if (reels[i] == SLOT_SYMBOL_BITCOIN)
+            btc++;
     }
-    if (btc == 2) return 25;
-    if (btc == 1) return 5;
+    if (btc == 2)
+        return 25;
+    if (btc == 1)
+        return 5;
     return 0;
 }
 
 double slotParseDifficulty(const char* text)
 {
-    if (text == nullptr || text[0] == '\0') return 0;
+    if (text == nullptr || text[0] == '\0')
+        return 0;
     char* end = nullptr;
     double value = strtod(text, &end);
-    if (end == text) return 0;
-    while (*end == ' ') end++;
+    if (end == text)
+        return 0;
+    while (*end == ' ')
+        end++;
     switch (*end) {
-        case 'k': case 'K': value *= 1e3; break;
-        case 'M': value *= 1e6; break;
-        case 'G': value *= 1e9; break;
-        case 'T': value *= 1e12; break;
-        case 'P': value *= 1e15; break;
-        case 'E': value *= 1e18; break;
-        default: break;
+        case 'k':
+        case 'K':
+            value *= 1e3;
+            break;
+        case 'M':
+            value *= 1e6;
+            break;
+        case 'G':
+            value *= 1e9;
+            break;
+        case 'T':
+            value *= 1e12;
+            break;
+        case 'P':
+            value *= 1e15;
+            break;
+        case 'E':
+            value *= 1e18;
+            break;
+        default:
+            break;
     }
     return value;
 }
@@ -136,18 +164,23 @@ double slotParseDifficulty(const char* text)
 static uint32_t todayKey()
 {
     // Skip the daily reset until the clock has a real date.
-    if (year() < 2024) return 0;
+    if (year() < 2024)
+        return 0;
     return (uint32_t)year() * 10000 + (uint32_t)month() * 100 + (uint32_t)day();
 }
 
-static uint16_t totalSpins() { return (uint16_t)freeSpins + bonusSpins; }
+static uint16_t totalSpins()
+{
+    return (uint16_t)freeSpins + bonusSpins;
+}
 
 // Refills the free spins on the first check of a new local day.
 // Returns true if it changed anything.
 static bool applyDailyReset()
 {
     const uint32_t today = todayKey();
-    if (today == 0 || today == lastDay) return false;
+    if (today == 0 || today == lastDay)
+        return false;
     lastDay = today;
     freeSpins = SLOT_FREE_SPINS_PER_DAY;
     return true;
@@ -160,7 +193,8 @@ static bool applyDailyReset()
 static void saveState()
 {
     nvs_handle_t h;
-    if (nvs_open(SLOT_NVS_NAMESPACE, NVS_READWRITE, &h) != ESP_OK) return;
+    if (nvs_open(SLOT_NVS_NAMESPACE, NVS_READWRITE, &h) != ESP_OK)
+        return;
     nvs_set_u32(h, SLOT_NVS_POINTS, points);
     nvs_set_u8(h, SLOT_NVS_FREE, freeSpins);
     nvs_set_u16(h, SLOT_NVS_BONUS, bonusSpins);
@@ -177,7 +211,8 @@ static void saveState()
 static void loadState()
 {
     nvs_handle_t h;
-    if (nvs_open(SLOT_NVS_NAMESPACE, NVS_READONLY, &h) != ESP_OK) return;
+    if (nvs_open(SLOT_NVS_NAMESPACE, NVS_READONLY, &h) != ESP_OK)
+        return;
     nvs_get_u32(h, SLOT_NVS_POINTS, &points);
     nvs_get_u8(h, SLOT_NVS_FREE, &freeSpins);
     nvs_get_u16(h, SLOT_NVS_BONUS, &bonusSpins);
@@ -189,13 +224,15 @@ static void loadState()
         haveStoredBestDiff = true;
     }
     nvs_close(h);
-    if (freeSpins > SLOT_FREE_SPINS_PER_DAY) freeSpins = SLOT_FREE_SPINS_PER_DAY;
-    if (bonusSpins > SLOT_MAX_BONUS_SPINS) bonusSpins = SLOT_MAX_BONUS_SPINS;
+    if (freeSpins > SLOT_FREE_SPINS_PER_DAY)
+        freeSpins = SLOT_FREE_SPINS_PER_DAY;
+    if (bonusSpins > SLOT_MAX_BONUS_SPINS)
+        bonusSpins = SLOT_MAX_BONUS_SPINS;
 }
 
 static void addBonusSpins(uint16_t n)
 {
-    bonusSpins = (uint16_t)__min((uint32_t)SLOT_MAX_BONUS_SPINS, (uint32_t)bonusSpins + n);
+    bonusSpins = (uint16_t)std::min<uint32_t>(SLOT_MAX_BONUS_SPINS, (uint32_t)bonusSpins + n);
 }
 
 // ---------------------------------------------------------------------------
@@ -251,7 +288,8 @@ static void setReelHighlight(uint8_t reel, bool on)
 
 static void updateLabels()
 {
-    if (pointsLabel == nullptr) return;
+    if (pointsLabel == nullptr)
+        return;
     lv_label_set_text_fmt(pointsLabel, "%lu PTS", (unsigned long)points);
 
     if (bonusSpins > 0) {
@@ -266,7 +304,8 @@ static void updateLabels()
 
     uiTheme_t* theme = getCurrentTheme();
     const bool canSpin = totalSpins() > 0 && !spinning;
-    lv_obj_set_style_bg_opa(spinButton, canSpin ? LV_OPA_COVER : theme->defaultOpacity, LV_PART_MAIN);
+    lv_obj_set_style_bg_opa(spinButton, canSpin ? (lv_opa_t)LV_OPA_COVER : (lv_opa_t)theme->defaultOpacity,
+                            LV_PART_MAIN);
 }
 
 // ---------------------------------------------------------------------------
@@ -278,9 +317,11 @@ static void flashTimerCallback(lv_timer_t* timer)
     flashCount++;
     const bool on = (flashCount % 2) == 1;
     for (uint8_t i = 0; i < SLOT_REEL_COUNT; i++) {
-        if (flashReel[i]) setReelHighlight(i, on || flashCount >= SLOT_FLASH_TOGGLES);
+        if (flashReel[i])
+            setReelHighlight(i, on || flashCount >= SLOT_FLASH_TOGGLES);
     }
-    if (flashCount >= SLOT_FLASH_TOGGLES) lv_timer_pause(timer);
+    if (flashCount >= SLOT_FLASH_TOGGLES)
+        lv_timer_pause(timer);
 }
 
 static void showOutcome(const uint8_t symbols[SLOT_REEL_COUNT], uint32_t won)
@@ -321,13 +362,15 @@ static void showOutcome(const uint8_t symbols[SLOT_REEL_COUNT], uint32_t won)
 void slotShowResult(const uint8_t reels[SLOT_REEL_COUNT])
 {
     idle = false;
-    for (uint8_t i = 0; i < SLOT_REEL_COUNT; i++) setReelSymbol(i, reels[i]);
+    for (uint8_t i = 0; i < SLOT_REEL_COUNT; i++)
+        setReelSymbol(i, reels[i]);
     showOutcome(reels, slotPayout(reels));
     if (flashTimer) {
         // Static result: leave the highlight on.
         lv_timer_pause(flashTimer);
         for (uint8_t i = 0; i < SLOT_REEL_COUNT; i++) {
-            if (flashReel[i]) setReelHighlight(i, true);
+            if (flashReel[i])
+                setReelHighlight(i, true);
         }
     }
     updateLabels();
@@ -347,23 +390,27 @@ static void spinTimerCallback(lv_timer_t* timer)
             setReelSymbol(i, kStrip[reelPos[i]]);
         }
     }
-    if (anySpinning) return;
+    if (anySpinning)
+        return;
 
     lv_timer_pause(timer);
     spinning = false;
 
     uint8_t symbols[SLOT_REEL_COUNT];
-    for (uint8_t i = 0; i < SLOT_REEL_COUNT; i++) symbols[i] = kStrip[reelPos[i]];
+    for (uint8_t i = 0; i < SLOT_REEL_COUNT; i++)
+        symbols[i] = kStrip[reelPos[i]];
     const uint32_t won = slotPayout(symbols);
     points += won;
-    if (won > 0) saveState();
+    if (won > 0)
+        saveState();
     showOutcome(symbols, won);
     updateLabels();
 }
 
 bool slotStartSpin()
 {
-    if (spinning || slotsMainContainer == nullptr) return false;
+    if (spinning || slotsMainContainer == nullptr)
+        return false;
     applyDailyReset();  // a spin just after midnight uses the new day's spins
     if (totalSpins() == 0) {
         lv_label_set_text(resultLabel, "NO SPINS LEFT TODAY");
@@ -379,7 +426,8 @@ bool slotStartSpin()
     }
     saveState();
 
-    if (flashTimer) lv_timer_pause(flashTimer);
+    if (flashTimer)
+        lv_timer_pause(flashTimer);
     for (uint8_t i = 0; i < SLOT_REEL_COUNT; i++) {
         setReelHighlight(i, false);
         reelTarget[i] = (uint8_t)slotRandom(kStripLen);
@@ -415,12 +463,13 @@ static void bookkeepingTimerCallback(lv_timer_t* timer)
         if (lastAcceptedShares < 0) {
             lastAcceptedShares = accepted;  // first reading after boot: baseline only
         } else if (accepted != lastAcceptedShares) {
-            const uint32_t gained = accepted > lastAcceptedShares ? (uint32_t)(accepted - lastAcceptedShares)
-                                                                  : (uint32_t)accepted;
+            const uint32_t gained =
+                accepted > lastAcceptedShares ? (uint32_t)(accepted - lastAcceptedShares) : (uint32_t)accepted;
             lastAcceptedShares = accepted;
             shareCarry += gained;
             if (shareCarry >= SLOT_SHARES_PER_BONUS_SPIN) {
-                addBonusSpins((uint16_t)__min(shareCarry / SLOT_SHARES_PER_BONUS_SPIN, (uint32_t)SLOT_MAX_BONUS_SPINS));
+                addBonusSpins(
+                    (uint16_t)std::min<uint32_t>(shareCarry / SLOT_SHARES_PER_BONUS_SPIN, SLOT_MAX_BONUS_SPINS));
                 shareCarry %= SLOT_SHARES_PER_BONUS_SPIN;
                 changed = true;
             }
@@ -454,7 +503,8 @@ static void bookkeepingTimerCallback(lv_timer_t* timer)
 
 static void leverTimerCallback(lv_timer_t* timer)
 {
-    if (!slotLeverPulled()) return;
+    if (!slotLeverPulled())
+        return;
 
     // A pull on any main screen jumps to the slots and spins.
     switch (activeScreen) {
@@ -478,14 +528,17 @@ static void leverTimerCallback(lv_timer_t* timer)
 
 static void spinButtonEventHandler(lv_event_t* e)
 {
-    if (lv_event_get_code(e) == LV_EVENT_CLICKED) slotStartSpin();
+    if (lv_event_get_code(e) == LV_EVENT_CLICKED)
+        slotStartSpin();
 }
 
 static void reelsGestureEventHandler(lv_event_t* e)
 {
-    if (lv_event_get_code(e) != LV_EVENT_GESTURE) return;
+    if (lv_event_get_code(e) != LV_EVENT_GESTURE)
+        return;
     lv_indev_t* indev = lv_indev_get_act();
-    if (indev == nullptr) return;
+    if (indev == nullptr)
+        return;
     if (lv_indev_get_gesture_dir(indev) == LV_DIR_BOTTOM) {
         lv_indev_wait_release(indev);
         slotStartSpin();
@@ -550,8 +603,10 @@ void slotScreen()
             lv_obj_set_style_bg_opa(bar, LV_OPA_COVER, LV_PART_MAIN);
             lv_obj_clear_flag(bar, LV_OBJ_FLAG_CLICKABLE);
             lv_obj_align(bar, b == 0 ? LV_ALIGN_TOP_MID : LV_ALIGN_BOTTOM_MID, -14, b == 0 ? 20 : -20);
-            if (b == 0) reelBtcBarTop[i] = bar;
-            else reelBtcBarBottom[i] = bar;
+            if (b == 0)
+                reelBtcBarTop[i] = bar;
+            else
+                reelBtcBarBottom[i] = bar;
         }
         setReelSymbol(i, kStrip[reelPos[i]]);
     }

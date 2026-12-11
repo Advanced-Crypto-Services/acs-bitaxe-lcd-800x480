@@ -739,7 +739,7 @@ void initalizeOneScreen()
     screenObjs.settingsMainContainer = lv_obj_get_child(screenObjs.background, -1);  // Get last created object
     lv_obj_add_flag(screenObjs.settingsMainContainer, LV_OBJ_FLAG_HIDDEN);
     Serial.println("Settings Container Created");
-    
+
     mainContainer(screenObjs.background);
     slotsMainContainer = lv_obj_get_child(screenObjs.background, -1);  // Get last created object
     lv_obj_add_flag(slotsMainContainer, LV_OBJ_FLAG_HIDDEN);

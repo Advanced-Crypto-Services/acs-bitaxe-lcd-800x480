@@ -22,7 +22,7 @@ import design_system  # noqa: E402  (parse_themes reads main/UIThemes.cpp)
 LOCK = os.path.join(SIM, "figma.lock.json")
 TREE = os.path.join(SIM, "out", "tree")
 BUILDER = os.path.join(SIM, "scripts", "figma")
-STATES = ["home", "mining", "activity", "bitcoin", "settings", "overheat", "block-found"]
+STATES = ["home", "mining", "activity", "bitcoin", "settings", "overheat", "block-found", "slots", "slots-jackpot"]
 
 
 def digest(data):

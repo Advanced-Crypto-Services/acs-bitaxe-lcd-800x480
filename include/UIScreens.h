@@ -41,8 +41,7 @@ extern lv_obj_t* quietMode;
 extern lv_obj_t* balancedMode;
 extern lv_obj_t* turboMode;
 
-enum ScreenType 
-{
+enum ScreenType {
     activeScreenSplash,
     activeScreenHome,
     activeScreenMining,

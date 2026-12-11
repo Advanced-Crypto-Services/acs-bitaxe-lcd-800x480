@@ -1,4 +1,4 @@
-// trees: home mining activity bitcoin overheat block-found
+// trees: home mining activity bitcoin overheat block-found slots slots-jackpot
 // The firmware screens, composed from component instances. Skips screens that exist.
 const page = await figma.getNodeByIdAsync(LOCK.pages.screens);
 if (page?.type !== "PAGE") return { pageNotFound: true };
@@ -32,6 +32,7 @@ async function clock(f, t) {
 const SCREENS = [
   ["Home", "home", clock], ["Mining", "mining", graph], ["Activity", "activity", quads],
   ["Bitcoin", "bitcoin", quads], ["Home / Overheat", "overheat", clock], ["Home / Block found", "block-found", clock],
+  ["Slots", "slots", clock], ["Slots / Jackpot", "slots-jackpot", clock],
 ];
 const OVERLAY = { overheat: "Overlay/Overheat", "block-found": "Overlay/Block found" };
 let x = 0;
