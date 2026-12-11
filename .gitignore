@@ -7,3 +7,5 @@
 build/
 .vscode/
 sdkconfig.old
+# Serial logs can hold device data
+logs/
