@@ -229,10 +229,10 @@ void fillView(homeView_t view, ViewText& t)
         if (timeSet) {
             tmElements_t tm;
             breakTime(now() + secondsLeft, tm);
-            char mon[16];
+            char mon[4];
             snprintf(mon, sizeof mon, "%s", monthShortStr(tm.Month));
             upper(mon);
-            snprintf(t.hero, sizeof t.hero, "%s %d", mon, tmYearToCalendar(tm.Year));
+            snprintf(t.hero, sizeof t.hero, "%.3s %d", mon, tmYearToCalendar(tm.Year));
         } else {
             snprintf(t.hero, sizeof t.hero, "--");
         }
