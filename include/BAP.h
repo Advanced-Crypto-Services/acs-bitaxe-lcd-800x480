@@ -10,8 +10,13 @@
 
 
 
-#ifndef PSRAM_ATTR  // the desktop simulator defines it empty
-#define PSRAM_ATTR __attribute__((section(".psram")))
+// PSRAM_ATTR is empty on purpose. It used to put IncomingData in a custom ".psram" section.
+// The linker placed that orphan section in flash read-only data (DROM), after .flash.rodata.
+// When alignment left a gap between the two, esptool wrote two DROM segments. The bootloader
+// maps only the last one, so the app lost its read-only data and boot-looped (PR 32 image).
+// IncomingData (856 bytes) now lives in normal internal RAM.
+#ifndef PSRAM_ATTR
+#define PSRAM_ATTR
 #endif
 
 #define BAP_TX 16

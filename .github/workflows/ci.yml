@@ -18,7 +18,12 @@ jobs:
           target: esp32s3
           # dependencies.lock is format 2.0.0, which the component manager 1.x
           # in the v5.1.4 image cannot read. Keep in step with the Dockerfile.
-          command: pip install -q "idf-component-manager~=2.0" && idf.py build
+          # After the build, fail if the app image has more than one DROM segment.
+          # The bootloader maps only the last one, and the display then boot-loops.
+          command: >-
+            pip install -q "idf-component-manager~=2.0" && idf.py build &&
+            esptool.py --chip esp32s3 image_info build/ESP32_Bitaxe_Display.bin | tee build/image_info.txt &&
+            test "$(grep -c 'DROM' build/image_info.txt)" = 1
       - uses: actions/upload-artifact@v4
         with:
           name: firmware
