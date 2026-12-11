@@ -1665,13 +1665,10 @@ lv_group_add_obj(radio_group, turboMode);
     lv_obj_set_style_border_opa(timeZoneList, LV_OPA_100, LV_PART_MAIN);
 
     // Add time zones to the list
-    const char* timeZones[] = {
-        "Custom Offset", "EST -5", "CST -6", "MST -7", "PST -8", 
-        "AKST -9", "HST -10", "GMT +0", "CET +1", "AWST +8",
-        "ACST +9:30", "AEST +10", "ACDT +10:30", "AEDT +11"
-    };
-
-    for (const char* tz : timeZones) {
+    // Named zones carry their daylight saving rule (see Clock.cpp).
+    // "Custom Offset" is a fixed offset with no daylight saving.
+    for (size_t i = 0; i <= timeZoneOptionCount; i++) {
+        const char* tz = (i == 0) ? "Custom Offset" : timeZoneOptions[i - 1].label;
         lv_obj_t* btn = lv_list_add_btn(timeZoneList, "S:/clock40x40.png", tz);
         
         // Style the button
@@ -2403,47 +2400,18 @@ static void timeZoneListEventHandler(lv_event_t* e) {
         lv_obj_set_style_text_opa(saveButtonLabel, LV_OPA_100, LV_PART_MAIN);
         lv_obj_center(saveButtonLabel);
     }
-    else if (strcmp(selectedTz, "EST -5") == 0) {
-        setTimeOffset(-5, 0);
-    }
-    else if (strcmp(selectedTz, "CST -6") == 0) {
-        setTimeOffset(-6, 0);
-    }
-    else if (strcmp(selectedTz, "MST -7") == 0) {
-        setTimeOffset(-7, 0);
-    }
-    else if (strcmp(selectedTz, "PST -8") == 0) {
-        setTimeOffset(-8, 0);
-    }
-    else if (strcmp(selectedTz, "AKST -9") == 0) {
-        setTimeOffset(-9, 0);
-    }
-    else if (strcmp(selectedTz, "HST -10") == 0) {
-        setTimeOffset(-10, 0);
-    }
-    else if (strcmp(selectedTz, "GMT +0") == 0) {
-        setTimeOffset(0, 0);
-    }
-    else if (strcmp(selectedTz, "CET +1") == 0) {
-        setTimeOffset(1, 0);
-    }
-    else if (strcmp(selectedTz, "AWST +8") == 0) {
-        setTimeOffset(8, 0);
-    }
-    else if (strcmp(selectedTz, "ACST +9:30") == 0) {
-        setTimeOffset(9, 30);
-    }
-    else if (strcmp(selectedTz, "AEST +10") == 0) {
-        setTimeOffset(10, 0);
-    }
-    else if (strcmp(selectedTz, "ACDT +10:30") == 0) {
-        setTimeOffset(10, 30);
-    }
-    else if (strcmp(selectedTz, "AEDT +11") == 0) {
-        setTimeOffset(11, 0);
-    }
     else {
-        ESP_LOGE("TimeZone", "Invalid time zone selected");
+        bool found = false;
+        for (size_t i = 0; i < timeZoneOptionCount; i++) {
+            if (strcmp(selectedTz, timeZoneOptions[i].label) == 0) {
+                setTimeZone(timeZoneOptions[i].posixTz);
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            ESP_LOGE("TimeZone", "Invalid time zone selected");
+        }
     }
 }
 
