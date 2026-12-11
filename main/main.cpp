@@ -173,7 +173,7 @@ extern "C" void app_main()
     {
         Serial0.println("Loading WiFi settings from NVS");
         Serial0.printf("SSID: %s\n", wifiSSID1);
-        Serial0.printf("Password: %s\n", wifiPassword1);
+        Serial0.printf("Password length: %u\n", (unsigned)strlen(wifiPassword1));
         WiFi.begin(wifiSSID1, wifiPassword1);
         Serial0.println("WiFi settings loaded from NVS");
 

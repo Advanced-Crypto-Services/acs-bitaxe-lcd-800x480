@@ -526,7 +526,7 @@ static void confirmWifiBtnEventHandler(lv_event_t* e) {
     
 
     Serial0.printf("SSID: %s\n", tempWifiSSID);
-    Serial0.printf("Password: %s\n", tempWifiPassword);
+    Serial0.printf("Password length: %u\n", (unsigned)strlen(tempWifiPassword));
 
     WiFi.begin(tempWifiSSID, tempWifiPassword);
     Serial0.printf("Connecting to %s\n", tempWifiSSID);
