@@ -1683,7 +1683,7 @@ lv_group_add_obj(radio_group, turboMode);
         lv_obj_set_style_img_recolor(img, theme->primaryColor, LV_PART_MAIN);
         lv_obj_set_style_img_recolor_opa(img, LV_OPA_COVER, LV_PART_MAIN);
     }
-    #if (DEBUG_UI == 1)
+#if (DEBUG_UI == 1)
     // Debug setting container 
     debugSettingsContainer = lv_obj_create(debugSettingsTab);
     lv_obj_set_size(debugSettingsContainer, 672, 312);
@@ -2399,8 +2399,7 @@ static void timeZoneListEventHandler(lv_event_t* e) {
         lv_obj_set_style_text_color(saveButtonLabel, theme->backgroundColor, LV_PART_MAIN);
         lv_obj_set_style_text_opa(saveButtonLabel, LV_OPA_100, LV_PART_MAIN);
         lv_obj_center(saveButtonLabel);
-    }
-    else {
+    } else {
         bool found = false;
         for (size_t i = 0; i < timeZoneOptionCount; i++) {
             if (strcmp(selectedTz, timeZoneOptions[i].label) == 0) {

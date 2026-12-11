@@ -73,25 +73,25 @@ uint32_t keepClockTime()
 // EU rules: last Sunday in March to last Sunday in October, at 01:00 UTC.
 // Australian rules: first Sunday in October to first Sunday in April.
 const TimeZoneOption timeZoneOptions[] = {
-    {"US Eastern",     "EST5EDT,M3.2.0,M11.1.0"},
-    {"US Central",     "CST6CDT,M3.2.0,M11.1.0"},
-    {"US Mountain",    "MST7MDT,M3.2.0,M11.1.0"},
-    {"Arizona",        "MST7"},
-    {"US Pacific",     "PST8PDT,M3.2.0,M11.1.0"},
-    {"Alaska",         "AKST9AKDT,M3.2.0,M11.1.0"},
-    {"Hawaii",         "HST10"},
-    {"UTC",            "UTC0"},
-    {"London",         "GMT0BST,M3.5.0/1,M10.5.0"},
-    {"Central Europe", "CET-1CEST,M3.5.0,M10.5.0/3"},
-    {"Perth",          "AWST-8"},
-    {"Darwin",         "ACST-9:30"},
-    {"Adelaide",       "ACST-9:30ACDT,M10.1.0,M4.1.0/3"},
-    {"Brisbane",       "AEST-10"},
-    {"Sydney",         "AEST-10AEDT,M10.1.0,M4.1.0/3"},
+    { "US Eastern", "EST5EDT,M3.2.0,M11.1.0" },
+    { "US Central", "CST6CDT,M3.2.0,M11.1.0" },
+    { "US Mountain", "MST7MDT,M3.2.0,M11.1.0" },
+    { "Arizona", "MST7" },
+    { "US Pacific", "PST8PDT,M3.2.0,M11.1.0" },
+    { "Alaska", "AKST9AKDT,M3.2.0,M11.1.0" },
+    { "Hawaii", "HST10" },
+    { "UTC", "UTC0" },
+    { "London", "GMT0BST,M3.5.0/1,M10.5.0" },
+    { "Central Europe", "CET-1CEST,M3.5.0,M10.5.0/3" },
+    { "Perth", "AWST-8" },
+    { "Darwin", "ACST-9:30" },
+    { "Adelaide", "ACST-9:30ACDT,M10.1.0,M4.1.0/3" },
+    { "Brisbane", "AEST-10" },
+    { "Sydney", "AEST-10AEDT,M10.1.0,M4.1.0/3" },
 };
 const size_t timeZoneOptionCount = sizeof(timeZoneOptions) / sizeof(timeZoneOptions[0]);
 
-static const char* const DEFAULT_TIME_ZONE = "CST6CDT,M3.2.0,M11.1.0"; // US Central
+static const char* const DEFAULT_TIME_ZONE = "CST6CDT,M3.2.0,M11.1.0";  // US Central
 
 static char currentTimeZone[64];
 
@@ -148,16 +148,23 @@ static const char* migrateOldOffset(int32_t hours, int32_t minutes)
 {
     if (minutes == 0) {
         switch (hours) {
-            case -5: return "EST5EDT,M3.2.0,M11.1.0";   // old "EST -5" and the old first-boot default
-            case -6: return "CST6CDT,M3.2.0,M11.1.0";   // "CST -6"
-            case -8: return "PST8PDT,M3.2.0,M11.1.0";   // "PST -8"
-            case -9: return "AKST9AKDT,M3.2.0,M11.1.0"; // "AKST -9"
-            case 1:  return "CET-1CEST,M3.5.0,M10.5.0/3"; // "CET +1"
-            case 11: return "AEST-10AEDT,M10.1.0,M4.1.0/3"; // "AEDT +11"
-            default: break;
+            case -5:
+                return "EST5EDT,M3.2.0,M11.1.0";  // old "EST -5" and the old first-boot default
+            case -6:
+                return "CST6CDT,M3.2.0,M11.1.0";  // "CST -6"
+            case -8:
+                return "PST8PDT,M3.2.0,M11.1.0";  // "PST -8"
+            case -9:
+                return "AKST9AKDT,M3.2.0,M11.1.0";  // "AKST -9"
+            case 1:
+                return "CET-1CEST,M3.5.0,M10.5.0/3";  // "CET +1"
+            case 11:
+                return "AEST-10AEDT,M10.1.0,M4.1.0/3";  // "AEDT +11"
+            default:
+                break;
         }
     } else if (hours == 10 && minutes == 30) {
-        return "ACST-9:30ACDT,M10.1.0,M4.1.0/3"; // "ACDT +10:30"
+        return "ACST-9:30ACDT,M10.1.0,M4.1.0/3";  // "ACDT +10:30"
     }
     return nullptr;
 }
