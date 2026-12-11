@@ -25,6 +25,7 @@ extern lv_obj_t* tabMining;
 extern lv_obj_t* tabActivity;
 extern lv_obj_t* tabBitcoinNews;
 extern lv_obj_t* tabSettings;
+extern lv_obj_t* tabSlots;
 extern lv_obj_t* networkSettingsContainer;
 extern lv_obj_t* networkSettingsContainerConnectedState;
 extern lv_obj_t* webUIqrCode;
@@ -48,7 +49,8 @@ enum ScreenType
     activeScreenActivity,
     activeScreenBitcoinNews,
     activeScreenSettings,
-    activeScreenInitStartup
+    activeScreenInitStartup,
+    activeScreenSlots
 };
 
 struct ScreenObjects 

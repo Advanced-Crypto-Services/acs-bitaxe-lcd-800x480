@@ -66,6 +66,7 @@ set(FW_SOURCES
   ${FW_MAIN}/activityScreen.cpp
   ${FW_MAIN}/btcStats.cpp
   ${FW_MAIN}/tutorialScreen.cpp
+  ${FW_MAIN}/slotScreen.cpp
   ${FW_MAIN}/initialSetupScreen.cpp
   ${FW_MAIN}/modelPresets.cpp
   ${FW_MAIN}/BAP.cpp
@@ -94,6 +95,7 @@ set(SIM_SOURCES
   src/stubs/lvgl_port_sim.cpp
   src/stubs/mempool_sim.cpp
   src/stubs/platform_sim.cpp
+  src/stubs/slot_hardware_sim.cpp
   shims/src/arduino_shim.cpp
   shims/src/nvs_shim.cpp
   shims/src/spiffs_shim.cpp

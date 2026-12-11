@@ -1,0 +1,11 @@
+{
+  "_comment": "Slot machine screen with no spins left today and no bonus spins.",
+  "extends": "default.json",
+  "nvs": {
+    "uiSlots/points": 75,
+    "uiSlots/freeSpins": 0,
+    "uiSlots/bonusSpins": 0,
+    "uiSlots/lastDay": 20261206,
+    "uiSlots/bestDiff": "48200000"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "_comment": "Slot machine screen after a 777 jackpot, with points and bonus spins saved in NVS.",
+  "extends": "default.json",
+  "nvs": {
+    "uiSlots/points": 1250,
+    "uiSlots/freeSpins": 3,
+    "uiSlots/bonusSpins": 2,
+    "uiSlots/lastDay": 20261206,
+    "uiSlots/bestDiff": "48200000"
+  },
+  "slots": { "result": [3, 3, 3] }
+}

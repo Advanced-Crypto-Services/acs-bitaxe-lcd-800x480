@@ -30,6 +30,8 @@ idf_component_register(
     "btcStats.cpp"
     "miningStatsScreen.cpp"
     "tutorialScreen.cpp"
+    "slotScreen.cpp"
+    "slotHardware.cpp"
     INCLUDE_DIRS 
     "."
     "../include"

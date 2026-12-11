@@ -14,7 +14,7 @@ Do not break these without the owner's approval. Each one has a cost on the devi
 2. **Use only the six theme fonts** (§4). A new size or weight is a new C file in flash. The app slot is about 81% full.
 3. **Use only theme colour tokens** (§3). No raw hex values in screens. Every colour must work in all eight themes.
 4. **No shadows, no blur, no gradients with more than 2 stops, no opacity on whole objects or groups, no image zoom or rotation.** See §6 for why.
-5. **No animation of large areas.** No animated screen changes, no sliding panels, no full-screen fades. The panel scans at about 21 Hz.
+5. **No animation of large areas.** No animated screen changes, no sliding panels, no full-screen fades. The panel scans at about 21 Hz. One approved exception: the stepped reels on the slot screen (§12).
 6. **Icons are single-colour PNG silhouettes** with alpha, at 40x40 (status bar) or 56x56 (nav). The firmware tints them with the theme colour; the PNG colour is ignored.
 7. **At most one full-screen image per screen.** One 800x480 PNG decodes to about 1.5 MB of PSRAM.
 8. **Text uses ASCII 32-126 only.** The Inter fonts have no other glyphs. `°` exists only in `fontMedium16` and `fontExtraBold56`. `LV_SYMBOL_*` icons do not exist in any Inter font.
@@ -42,7 +42,7 @@ Do not break these without the owner's approval. Each one has a cost on the devi
 | Region | Bounds | Source |
 |---|---|---|
 | Status bar | 800x49 at y 8; 40 px icons; 4 px icon-to-label gap; labels 112 px wide (temp and brightness 80) | `UISharedAssets.cpp:184` |
-| Left nav | 88x360 at x 0, y 90; 56 px icons, 46 px gap, x 16; hit area +24 px | `UISharedAssets.cpp:89` |
+| Left nav | 88x360 at x 0, y 90; five 56 px icons, 20 px gap, x 16; hit area +10 px per side (76x76, no overlap) | `UISharedAssets.cpp:89` |
 | Main area | 644x360, x 100-744, y 90-450; padding 20, radius 10, border 2 | `UISharedAssets.cpp:400` |
 | Main area (Settings) | 644x392 | `UIScreens.cpp:1073` |
 | Quad layout | four 295x165 boxes, 1 px border; title fontMedium24 at top +16, value fontExtraBold32 at bottom -16 | `UIScreens.cpp:150`, `:191` |
@@ -103,7 +103,7 @@ All fonts are Inter, made with `lv_font_conv`, range 32-126, with kerning pairs.
 - Name files by their real size: `name40x40.png`. Check the size matches the name.
 - Use flat art. Photos and noise compress badly and look poor in RGB565.
 - Logos are full colour and are not tinted. Icons are tinted (rule 6).
-- SPIFFS is 3 MB; `data/` uses about 0.54 MB today.
+- SPIFFS is 3 MB; `data/` uses about 0.59 MB today.
 
 ## 6. Effects and why they are limited
 
@@ -122,7 +122,7 @@ All fonts are Inter, made with `lv_font_conv`, range 32-126, with kerning pairs.
 - LVGL refreshes every 40 ms at most (`sdkconfig:2484`). The panel scans at about 21 Hz (9 MHz pixel clock).
 - The display uses two full frame buffers in direct mode. Every flush waits for VSYNC. A large changed area forces a full-screen copy (`lvgl_port_v8.cpp:221`).
 - Keep changed areas small. Update labels, not whole boxes.
-- Refresh rates in use: status bar and stat labels 500 ms, clock 1 s, charts 2 s. Do not update text faster than 500 ms.
+- Refresh rates in use: status bar and stat labels 500 ms, clock 1 s, charts 2 s. Do not update text faster than 500 ms. Exception: the slot reels step every 70 ms while they spin (§12).
 - No `lv_anim` is used. Screen and tab changes use `LV_ANIM_OFF`. Keep it that way unless a device test shows a smooth result.
 
 ## 8. Components
@@ -138,6 +138,7 @@ Reuse these before you build something new. Add a new reusable component to this
 | Four-box grid | `quadContainer`, `quadContainerContent` | `UIScreens.cpp:150`, `:191` |
 | Line chart box | `graphContainer`, `graphContainerContent` | `UIScreens.cpp:2610`, `:2631` |
 | Overlays | confirm, overheat, block found | `UIScreens.cpp:1865`, `:1938`, `:2488` |
+| Slot reels and SPIN button | `slotScreen` | `slotScreen.cpp` |
 
 ## 9. Design workflow
 
@@ -170,9 +171,33 @@ The simulator builds LVGL from the same `sdkconfig` as the device. `sim/CMakeLis
 - TBC uses `logo1 = "na.png"` with no `S:` prefix.
 - `temp40x40.png` is 16x36.
 - TBC_ALT uses dark blue `#00448B` as primary on `#181410`, so icons and values have low contrast. Text at reduced opacity is also hard to read in BITAXE_RED.
-- The fifth nav icon (bitcoin) sits on top of Home, so Home is not visible on any theme. The Settings icon ends at y 362, past the 360 px column.
+- The Bitcoin nav icon sits on top of Home in the first slot. Home shows only when you are away from the Home screen.
 - The home clock box is 672 px wide, wider than the 644 px main area.
 - `fontMedium16` is compiled from a file named `interMedium16_19px (1).c`. The real 16 px file is unused.
 - `include/lvgl_port_v8.h:7` and `include/fonts.h:4` include `include/lv_conf.h`. In a file that has already loaded LVGL, this redefines `LV_*` macros with `lv_conf.h` values, which differ from `sdkconfig` (default font, press effect, Montserrat sizes). The simulator copies this behaviour.
 - Chart axis labels on the Mining screen use the default font (Montserrat 16), not an Inter token.
 - `LV_USE_DEMO_BENCHMARK 01` (octal 1) is on, and `main.cpp` includes the demos. That costs flash.
+
+## 12. Slot machine screen ("Lucky Block")
+
+A free-play slot machine in `main/slotScreen.cpp`, reached from the fifth nav icon (`slots56x56.png`). Players win points only. Points have no cash value, cannot be bought, and cannot be turned into sats. Do not add a paid spin or a sats prize without a legal review: a paid spin with a prize is likely regulated gambling.
+
+**Layout (main area, inner 604x320):**
+
+| Element | Bounds | Font / token |
+|---|---|---|
+| Title "LUCKY BLOCK" | top left | `fontMedium24`, `textColor` |
+| Points | top right | `fontMedium24`, `primaryColor` |
+| Three reels | 152x180 each, 12 px gap, y 40; radius 16, border 1 | box `backgroundColor` at `backgroundOpacity`, `borderColor` |
+| SPIN button | 112x180, right of the reels | `primaryColor` fill, label `fontMedium24` in `backgroundColor`; fill at `defaultOpacity` when there are no spins |
+| Result line | under the reels, centred, 488 px wide | `fontExtraBold32`, `primaryColor` |
+| Spins left / how to earn | bottom left / bottom right | `fontMedium16`, `textColor` |
+
+**Symbols are text, not images.** `7`, `#` and `B` use `fontExtraBold144`; `BAR` uses `fontExtraBold56`. The Bitcoin sign is the `B` plus two 12x16 bars in `primaryColor` above and below its stem. No new font or image was needed.
+
+**Motion (approved exception to rule 5).** A spin steps each reel's label every 70 ms (about 14 steps per second). Only the three reel boxes redraw, about 20% of the screen. The reels stop left to right at about 0.85 s, 1.25 s and 1.65 s. A win flashes the winning reels' border (1 px to 4 px, `primaryColor`) 8 times at 250 ms. There is no `lv_anim`, no scrolling strip and no full-screen effect. **Test on a device**: the simulator cannot show tearing or frame rate.
+
+**Input.** A downward swipe on the reels, the SPIN button, or an optional lever. The lever is a switch from the Sensor header pin (GPIO6) to GND, with the internal pull-up (`slotHardware.cpp`). A pull on Home, Mining, Activity or Bitcoin jumps to this screen and spins.
+
+**Spins and payouts.** 5 free spins a day, refilled at local midnight. 1 bonus spin per 500 accepted shares, and 3 for a new best difficulty (bonus spins cap at 99). Free spins are used first. Payouts: 777 = 1000, Bitcoin x3 = 500, BAR x3 = 100, # x3 = 50, two Bitcoin = 25, one Bitcoin = 5. State is in NVS namespace `uiSlots`.
+

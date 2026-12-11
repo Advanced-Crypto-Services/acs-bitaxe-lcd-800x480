@@ -12,6 +12,7 @@ extern lv_obj_t* tabMining;
 extern lv_obj_t* tabActivity;
 extern lv_obj_t* tabBitcoinNews;
 extern lv_obj_t* tabSettings;
+extern lv_obj_t* tabSlots;
 
 // Status Bar Objects
 extern lv_obj_t* statusBarObj;

@@ -1,4 +1,5 @@
 #include "UIScreens.h"
+#include "slotScreen.h"
 #include "lvgl_port_v8.h"
 #include <lvgl.h>
 #include <Arduino.h>
@@ -35,6 +36,7 @@ lv_obj_t* tabMining = nullptr;
 lv_obj_t* tabActivity = nullptr;
 lv_obj_t* tabBitcoinNews = nullptr;
 lv_obj_t* tabSettings = nullptr;
+lv_obj_t* tabSlots = nullptr;
 
 // Status Bar Objects
 lv_obj_t* statusBarObj = nullptr;
@@ -738,6 +740,11 @@ void initalizeOneScreen()
     lv_obj_add_flag(screenObjs.settingsMainContainer, LV_OBJ_FLAG_HIDDEN);
     Serial.println("Settings Container Created");
     
+    mainContainer(screenObjs.background);
+    slotsMainContainer = lv_obj_get_child(screenObjs.background, -1);  // Get last created object
+    lv_obj_add_flag(slotsMainContainer, LV_OBJ_FLAG_HIDDEN);
+    Serial.println("Slots Container Created");
+
     // Initialize screens without timers
     activityScreen();
     homeScreen();
@@ -748,6 +755,8 @@ void initalizeOneScreen()
     Serial.println("Bitcoin News Screen Created");
     settingsScreen();
     Serial.println("Settings Screen Created");
+    slotScreen();
+    Serial.println("Slots Screen Created");
     // Now show the initial screen and start its timer
     lv_obj_clear_flag(screenObjs.homeMainContainer, LV_OBJ_FLAG_HIDDEN);
     Serial.println("Home Screen Shown");

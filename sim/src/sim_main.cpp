@@ -27,6 +27,7 @@
 #include "mempoolAPI.h"
 #include "spiffsDriver.h"
 #include "tutorialScreen.h"
+#include "slotScreen.h"
 #include "UISharedAssets.h"
 #include "wifiFeatures.h"
 
@@ -58,14 +59,14 @@ struct Options {
 const struct { const char* name; ScreenType type; } kScreens[] = {
     {"home", activeScreenHome},         {"mining", activeScreenMining},
     {"activity", activeScreenActivity}, {"bitcoin", activeScreenBitcoinNews},
-    {"settings", activeScreenSettings},
+    {"settings", activeScreenSettings}, {"slots", activeScreenSlots},
 };
 const char* kThemes[] = {"acs", "bitaxe-red", "jade", "blue", "solo-satoshi", "solo-mining-co", "tbc", "tbc-alt"};
 
 void usage() {
     printf(
         "usage: lcd-sim [options]\n"
-        "  --screen NAME      home | mining | activity | bitcoin | settings (default: home)\n"
+        "  --screen NAME      home | mining | activity | bitcoin | settings | slots (default: home)\n"
         "                     gallery pages: tokens | type\n"
         "  --fixture FILE     JSON state to show (default: fixtures/default.json)\n"
         "  --theme NAME|N     acs, bitaxe-red, jade, blue, solo-satoshi, solo-mining-co, tbc, tbc-alt\n"
@@ -172,6 +173,11 @@ int main(int argc, char** argv) {
         if (startScreen != activeScreenHome) switchToScreen(startScreen);
     }
     if (galleryPage) gallery_show(opt.screen);
+    if (simSlotHaveResult) {
+        uint8_t r[3];
+        for (int i = 0; i < 3; ++i) r[i] = (uint8_t)simSlotResult[i];
+        slotShowResult(r);
+    }
 
     uint32_t last = millis();
     const uint32_t loopStart = last;

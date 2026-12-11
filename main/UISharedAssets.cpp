@@ -86,6 +86,11 @@ static void statusBarWifiEventHandler(lv_event_t* e)
     }
 }
 
+// Five 56 px icons in a 360 px rail: 5 x 56 + 4 x 20 = 360.
+// Each hit area grows by 10 px per side (76 x 76) so neighbours never overlap.
+#define NAV_ICON_GAP 20
+#define NAV_HIT_PAD 10
+
 void lvglTabIcons(lv_obj_t*parent)
 {
     uiTheme_t* theme = getCurrentTheme();
@@ -106,7 +111,7 @@ void lvglTabIcons(lv_obj_t*parent)
     //lv_img_set_zoom(tabHome, 597);
     lv_obj_align(tabHome, LV_ALIGN_TOP_MID, 0, 0);
     lv_obj_add_flag(tabHome, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_set_ext_click_area(tabHome, 24);
+    lv_obj_set_ext_click_area(tabHome, NAV_HIT_PAD);
     // Add these lines for debug border
     //lv_obj_set_style_border_width(tabHome, 2, LV_PART_MAIN);
     //lv_obj_set_style_border_color(tabHome, lv_color_hex(0xFF0000), LV_PART_MAIN);
@@ -119,9 +124,9 @@ void lvglTabIcons(lv_obj_t*parent)
     lv_obj_set_style_img_recolor_opa(tabMining, LV_OPA_COVER, LV_PART_MAIN);
     lv_obj_set_style_bg_opa(tabMining, LV_OPA_0, LV_PART_MAIN);
     //lv_img_set_zoom(tabMining, 597);
-    lv_obj_align_to(tabMining, tabHome, LV_ALIGN_OUT_BOTTOM_MID, 0, 46);
+    lv_obj_align_to(tabMining, tabHome, LV_ALIGN_OUT_BOTTOM_MID, 0, NAV_ICON_GAP);
     lv_obj_add_flag(tabMining, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_set_ext_click_area(tabMining, 24);
+    lv_obj_set_ext_click_area(tabMining, NAV_HIT_PAD);
     // Add these lines for debug border
     //lv_obj_set_style_border_width(tabMining, 2, LV_PART_MAIN);
     //lv_obj_set_style_border_color(tabMining, lv_color_hex(0xFF0000), LV_PART_MAIN);
@@ -134,9 +139,9 @@ void lvglTabIcons(lv_obj_t*parent)
     lv_obj_set_style_img_recolor_opa(tabActivity, LV_OPA_COVER, LV_PART_MAIN);
     lv_obj_set_style_bg_opa(tabActivity, LV_OPA_0, LV_PART_MAIN);
     //lv_img_set_zoom(tabActivity, 597);
-    lv_obj_align_to(tabActivity, tabMining, LV_ALIGN_OUT_BOTTOM_MID, 0, 46);
+    lv_obj_align_to(tabActivity, tabMining, LV_ALIGN_OUT_BOTTOM_MID, 0, NAV_ICON_GAP);
     lv_obj_add_flag(tabActivity, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_set_ext_click_area(tabActivity, 24);
+    lv_obj_set_ext_click_area(tabActivity, NAV_HIT_PAD);
     // Add these lines for debug border
    // lv_obj_set_style_border_width(tabActivity, 2, LV_PART_MAIN);
    // lv_obj_set_style_border_color(tabActivity, lv_color_hex(0xFF0000), LV_PART_MAIN);
@@ -144,14 +149,24 @@ void lvglTabIcons(lv_obj_t*parent)
     lv_obj_add_event_cb(tabActivity, tabIconEventHandler, LV_EVENT_CLICKED, NULL);
 
         
+    tabSlots = lv_img_create(leftTab);
+    lv_img_set_src(tabSlots, "S:/slots56x56.png");
+    lv_obj_set_style_img_recolor(tabSlots, theme->primaryColor, LV_PART_MAIN);
+    lv_obj_set_style_img_recolor_opa(tabSlots, LV_OPA_COVER, LV_PART_MAIN);
+    lv_obj_set_style_bg_opa(tabSlots, LV_OPA_0, LV_PART_MAIN);
+    lv_obj_align_to(tabSlots, tabActivity, LV_ALIGN_OUT_BOTTOM_MID, 0, NAV_ICON_GAP);
+    lv_obj_add_flag(tabSlots, LV_OBJ_FLAG_CLICKABLE);
+    lv_obj_set_ext_click_area(tabSlots, NAV_HIT_PAD);
+    lv_obj_add_event_cb(tabSlots, tabIconEventHandler, LV_EVENT_CLICKED, NULL);
+
     tabSettings = lv_img_create(leftTab);
     lv_img_set_src(tabSettings, "S:/settings56by56.png");
     lv_obj_set_style_img_recolor(tabSettings, theme->primaryColor, LV_PART_MAIN);
     lv_obj_set_style_img_recolor_opa(tabSettings, LV_OPA_COVER, LV_PART_MAIN);
     lv_obj_set_style_bg_opa(tabSettings, LV_OPA_0, LV_PART_MAIN);
-    lv_obj_align_to(tabSettings, tabActivity, LV_ALIGN_OUT_BOTTOM_MID, 0, 46);
+    lv_obj_align_to(tabSettings, tabSlots, LV_ALIGN_OUT_BOTTOM_MID, 0, NAV_ICON_GAP);
     lv_obj_add_flag(tabSettings, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_set_ext_click_area(tabSettings, 24);
+    lv_obj_set_ext_click_area(tabSettings, NAV_HIT_PAD);
     lv_obj_add_event_cb(tabSettings, tabIconEventHandler, LV_EVENT_CLICKED, NULL);
 
     
@@ -163,7 +178,7 @@ void lvglTabIcons(lv_obj_t*parent)
     //lv_img_set_zoom(tabBitcoinNews, 597);
     lv_obj_align(tabBitcoinNews, LV_ALIGN_TOP_MID, 0, 0);
     lv_obj_add_flag(tabBitcoinNews, LV_OBJ_FLAG_CLICKABLE);
-    lv_obj_set_ext_click_area(tabBitcoinNews, 24);
+    lv_obj_set_ext_click_area(tabBitcoinNews, NAV_HIT_PAD);
     // Add these lines for debug border
    // lv_obj_set_style_border_width(tabSettings, 2, LV_PART_MAIN);
    // lv_obj_set_style_border_color(tabSettings, lv_color_hex(0xFF0000), LV_PART_MAIN);

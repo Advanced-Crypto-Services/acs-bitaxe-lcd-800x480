@@ -10,6 +10,9 @@
 void sim_nvs_set_str(const char* nsKey, const char* v);
 void sim_nvs_set_u32(const char* nsKey, uint32_t v);
 
+bool simSlotHaveResult = false;
+int simSlotResult[3] = {0, 0, 0};
+
 namespace {
 std::string readFile(const char* path) {
     std::string out;
@@ -156,6 +159,13 @@ void apply(cJSON* root, FixtureTime* t) {
         mp(a, "hourFee", d.hourFee, d.hourFeeValid);
         mp(a, "economyFee", d.economyFee, d.economyFeeValid);
         mp(a, "minimumFee", d.minimumFee, d.minimumFeeValid);
+    }
+    if (cJSON* sl = cJSON_GetObjectItemCaseSensitive(root, "slots")) {
+        cJSON* r = cJSON_GetObjectItemCaseSensitive(sl, "result");
+        if (cJSON_IsArray(r) && cJSON_GetArraySize(r) == 3) {
+            for (int i = 0; i < 3; ++i) simSlotResult[i] = cJSON_GetArrayItem(r, i)->valueint;
+            simSlotHaveResult = true;
+        }
     }
     // NVS entries use "namespace/key", e.g. "uiThemes/themePreset".
     if (cJSON* n = cJSON_GetObjectItemCaseSensitive(root, "nvs")) {

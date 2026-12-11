@@ -35,12 +35,12 @@ shot: build
 
 shots: build
 	@mkdir -p out
-	@for s in home mining activity bitcoin settings; do \
+	@for s in home mining activity bitcoin settings slots; do \
 		$(SIM) --screen $$s --fixture $(FIXTURE) $(if $(THEME),--theme $(THEME)) --screenshot out/$$s.png || exit 1; \
 	done
 
 GALLERY_THEMES  = acs bitaxe-red jade blue solo-satoshi solo-mining-co tbc tbc-alt
-GALLERY_SCREENS = tokens type home mining activity bitcoin settings
+GALLERY_SCREENS = tokens type home mining activity bitcoin settings slots
 
 # Themes whose assets are missing fall back to the default; skip them so a
 # file name never claims a theme it does not show.
@@ -74,7 +74,7 @@ design-system-check: build
 # The LVGL object tree of every screen state, for the Figma build.
 figma-tree: build
 	@mkdir -p out/tree
-	@for s in home mining activity bitcoin settings; do $(SIM) --screen $$s --dump out/tree/$$s.json >/dev/null || exit 1; done
+	@for s in home mining activity bitcoin settings slots; do $(SIM) --screen $$s --dump out/tree/$$s.json >/dev/null || exit 1; done
 	@for f in overheat block-found; do $(SIM) --screen home --fixture fixtures/$$f.json --dump out/tree/$$f.json >/dev/null || exit 1; done
 
 figma-check: figma-tree

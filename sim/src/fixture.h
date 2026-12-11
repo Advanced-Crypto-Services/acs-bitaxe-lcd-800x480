@@ -10,3 +10,8 @@ struct FixtureTime {
 // special flags and NVS. Missing keys keep their current values, so a
 // fixture can "extend" another one (see the "extends" key).
 bool fixture_load(const char* path, FixtureTime* timeOut);
+
+// Optional "slots": {"result": [a, b, c]} shows a stopped slot result
+// (symbol ids from slotSymbol_t) so a screenshot can show a win.
+extern bool simSlotHaveResult;
+extern int simSlotResult[3];
