@@ -34,8 +34,8 @@ BIN = os.path.join(SIM, "build", "lcd-sim")
 FIXTURES = os.path.join(SIM, "fixtures")
 LOCK = os.path.join(SIM, "design-system.lock.json")
 LOCK_NEXT = os.path.join(OUT, "lock.next.json")
-ARTIFACT = {"slug": "9fc08ef9-b648-441c-9fb8-32a3e495472b", "title": "ACS Bitaxe LCD",
-            "url": "https://claude.ai/artifact/LjAE6gbRkhcLKVoQ9cfBNa"}
+ARTIFACT = {"slug": "1a1b663e-d054-4841-9665-34759b5e51c9", "title": "ACS Bitaxe LCD (public firmware)",
+            "url": "https://claude.ai/artifact/4DytUbaxHxugbT1xMiQ8Ba"}
 
 # themeName in UIThemes.cpp -> simulator theme id (same order as kThemes in sim_main.cpp)
 THEMES = [
