@@ -84,6 +84,21 @@ void setFirstBootComplete(void) {
     Serial0.printf("setFirstBootComplete: %d\n", 0);
 }
 
+/**
+ * Returns the text to log for an NVS string value. Keys that hold a secret
+ * (any key that contains "password" or "Password") are masked, so a serial
+ * log never shows a Wi-Fi password.
+ * @param key NVS key name
+ * @param value stored value
+ * @return the value itself, or a fixed mask for a secret key
+ */
+static const char* loggableNVSValue(const char* key, const char* value) {
+    if (strstr(key, "Password") != nullptr || strstr(key, "password") != nullptr) {
+        return (value[0] == '\0') ? "<empty>" : "<hidden>";
+    }
+    return value;
+}
+
 void saveSettingsToNVSasString(const char* key, const char* value, size_t size)  {
     nvs_handle_t nvsHandle;
     esp_err_t err = nvs_open(NVS_NAMESPACE_SETTINGS, NVS_READWRITE, &nvsHandle);
@@ -95,7 +110,7 @@ void saveSettingsToNVSasString(const char* key, const char* value, size_t size) 
         }
         nvs_close(nvsHandle);
     }
-    ESP_LOGI("NVS", "saveSettingsToNVSasString: %s: %s", key, value);
+    ESP_LOGI("NVS", "saveSettingsToNVSasString: %s: %s", key, loggableNVSValue(key, value));
 }
 
 void loadSettingsFromNVSasString(const char* key, char* value, size_t size) {
@@ -109,7 +124,7 @@ void loadSettingsFromNVSasString(const char* key, char* value, size_t size) {
         err = nvs_get_str(nvsHandle, key, value, &size);
         nvs_close(nvsHandle);
     }
-    ESP_LOGI("NVS", "loadSettingsFromNVSasString: %s: %s", key, value);
+    ESP_LOGI("NVS", "loadSettingsFromNVSasString: %s: %s", key, loggableNVSValue(key, value));
 }
 
 void saveSettingsToNVSasU16(const char* key, uint16_t value) {

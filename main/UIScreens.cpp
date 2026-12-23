@@ -341,7 +341,7 @@ static void saveButtonEventHandler(lv_event_t* e) {
                 memset(BAPWifiPassBuffer, 0, BAP_WIFI_PASS_BUFFER_SIZE);
                 size_t passLen = __min(strlen(wifiPassword), BAP_WIFI_PASS_BUFFER_SIZE - 1);
                 memcpy(BAPWifiPassBuffer, wifiPassword, passLen);
-                Serial.printf("WiFi Password: %s (length: %d)\n", wifiPassword, passLen);
+                Serial.printf("WiFi Password length: %d\n", passLen);
                 writeDataToBAP(BAPWifiPassBuffer, strlen((char*)BAPWifiPassBuffer), BAP_WIFI_PASS_BUFFER_REG);
                 delay(10);
             }
@@ -969,7 +969,7 @@ static void settingsConfirmWifiBtnEventHandler(lv_event_t* e) {
     
     //test connection
     Serial0.printf("SSID: %s\n", settingsTempWifiSSID);
-    Serial0.printf("Password: %s\n", settingsTempWifiPassword);
+    Serial0.printf("Password length: %u\n", (unsigned)strlen(settingsTempWifiPassword));
 
     WiFi.begin(settingsTempWifiSSID, settingsTempWifiPassword);
     Serial0.printf("Connecting to %s\n", settingsTempWifiSSID);
